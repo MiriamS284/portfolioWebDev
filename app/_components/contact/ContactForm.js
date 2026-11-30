@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { trackLead } from "@/lib/analytics";
 
 const DRAFT_KEY = "contact_form_draft";
 
@@ -92,6 +93,7 @@ export default function ContactForm() {
 
       if (response.ok) {
         setStatus("success");
+        trackLead(data.projectType);
         try {
           sessionStorage.removeItem(DRAFT_KEY);
         } catch {
