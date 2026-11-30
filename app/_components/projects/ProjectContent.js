@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { PortableText } from "@portabletext/react";
+import { Link } from "@/i18n/navigation";
 
 const projectTextComponents = {
   block: {
@@ -210,6 +211,18 @@ export default function ProjectContent({ project }) {
                 </li>
               ))}
             </ul>
+          </div>
+        )}
+
+        {project.caseStudy?.slug && (
+          <div>
+            <Link
+              href={`/case-studies/${project.caseStudy.slug}`}
+              className="group inline-block text-base font-medium underline underline-offset-4 decoration-1 transition-colors hover:text-[var(--accent)]"
+              style={{ color: "var(--ink)" }}
+            >
+              {t("caseStudyLink")} →
+            </Link>
           </div>
         )}
       </div>
