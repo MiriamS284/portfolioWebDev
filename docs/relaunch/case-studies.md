@@ -156,7 +156,7 @@ Im Verwaltungsbereich laufen die Aufgaben zusammen, die sonst auf viele Stellen 
 
 Am meisten Zeit spart die zentrale Bibliothek. Dort legt er SMART-Ziele, Trainingsvorlagen, Rezepte und Ernährungsstrategien einmal an. Für einen neuen Kunden stellt er daraus die Pläne zusammen und passt nur an, was bei diesem Menschen anders ist.
 
-Seine Kunden haben einen eigenen, geschützten Zugang. Dort füllen sie den Anamnesebogen online aus. Er erhält die Angaben strukturiert zur Auswertung, und die Gesundheitsdaten bleiben in der Anwendung.
+Seine Kunden haben einen eigenen, geschützten Zugang. Dort finden sie ihre Trainings- und Ernährungspläne, ihre SMART-Ziele und ihren Fortschritt, führen ein Tagebuch und geben Rückmeldung. Auch den Anamnesebogen füllen sie online aus. Er erhält die Angaben strukturiert zur Auswertung, und die Gesundheitsdaten bleiben in der Anwendung.
 
 ![Grafik: Aus der Bibliothek entstehen im Verwaltungsbereich des Coaches individuelle Pläne, Kunden füllen im Kundenportal den Anamnesebogen aus](graphics/coaching-zwei-bereiche-de.png "Eine Anwendung mit zwei Bereichen")
 
@@ -195,7 +195,7 @@ The back office brings together tasks that would otherwise be spread across many
 
 The central library saves the most time. He creates SMART goals, training templates, recipes and nutrition strategies there once. For a new client, he puts the plans together from these building blocks and only adjusts what is different for that person.
 
-His clients have their own protected login, where they fill in the health questionnaire online. He receives the information in a structured form for review, and the health data stays inside the application.
+His clients have their own protected login. There they find their training and nutrition plans, their SMART goals and their progress, keep a diary and give feedback. They also fill in the health questionnaire online. He receives the information in a structured form for review, and the health data stays inside the application.
 
 ![Diagram: in the coach's back office, individual plans are created from the library; clients fill in the health questionnaire in the client portal](graphics/coaching-zwei-bereiche-en.png "One application, two areas")
 
@@ -246,7 +246,7 @@ Ziel ist eine Plattform, die mehrere Coaches unabhängig voneinander nutzen, jed
 
 Jeder Coach erhält einen eigenen Bereich auf der Plattform. Seine Daten sind von denen anderer Coaches vollständig getrennt, und er kann den Auftritt mit eigenen Farben, Logo und Texten an sein Angebot anpassen.
 
-Neu ist vor allem der Kundenbereich. Kunden sehen dort ihre Ziele, Trainings- und Ernährungspläne, haken erledigte Tagesziele ab und machen einen kurzen Wochen-Check. Sie protokollieren ihr Training, geben Rückmeldung und tragen ihre Werte ein. Ihre Entwicklung sehen sie in vier Bereichen über die Zeit. So verfolgen sie ihren Fortschritt selbst, und der Coach sieht auf einen Blick, wo er nachsteuern sollte.
+Deutlich ausgebaut wird der Kundenbereich. Kunden sehen dort ihre Ziele, Trainings- und Ernährungspläne, haken erledigte Tagesziele ab und machen einen kurzen Wochen-Check. Sie protokollieren ihr Training, geben Rückmeldung und tragen ihre Werte ein. Ihre Entwicklung sehen sie in vier Bereichen über die Zeit. So verfolgen sie ihren Fortschritt selbst, und der Coach sieht auf einen Blick, wo er nachsteuern sollte.
 
 Dazu kommen klare Rollen: Admins sehen alles, Trainer nur die Kunden, die ihnen zugewiesen sind. Gesundheitsdaten werden erst gespeichert, wenn die Einwilligung vorliegt. Bezahlt wird über Stripe.
 
@@ -280,7 +280,7 @@ The goal is a platform that several coaches use independently of each other, eac
 
 Each coach gets their own space on the platform. Their data is completely separated from that of other coaches, and they can adapt the look with their own colours, logo and texts to match their offering.
 
-The main new feature is the client area. Clients see their goals, training and nutrition plans, tick off completed daily goals and do a short weekly check-in. They log their training, give feedback and enter their measurements. They can follow their development in four areas over time. This way, they track their progress themselves, and the coach sees at a glance where to adjust.
+The client area is being expanded considerably. Clients see their goals, training and nutrition plans, tick off completed daily goals and do a short weekly check-in. They log their training, give feedback and enter their measurements. They can follow their development in four areas over time. This way, they track their progress themselves, and the coach sees at a glance where to adjust.
 
 On top of that come clear roles: admins see everything, trainers only the clients assigned to them. Health data is only stored once consent has been given. Payments are handled via Stripe.
 

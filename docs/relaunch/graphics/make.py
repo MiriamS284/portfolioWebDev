@@ -127,14 +127,14 @@ def coaching(l):
             k="Kundenportal und Verwaltung für einen Health Coach", h="Eine Anwendung, zwei Bereiche",
             lib=("Bibliothek", "einmal anlegen, immer wieder nutzen", ["SMART-Ziele", "Trainingsvorlagen", "Rezepte und Ernährungsstrategien"]),
             adm=("Verwaltungsbereich", "für den Coach", ["Kunden mit Anamnese, Zielen und Plänen", "Termine, auch als Kalender-Abo", "Angebote → Rechnungen als PDF", "Blogbeiträge"]),
-            cli=("Kundenportal", "geschützter Zugang für Kunden", ["Anamnesebogen online ausfüllen", "Angaben kommen strukturiert an", "Keine Gesundheitsdaten per E‑Mail"]),
+            cli=("Kundenportal", "geschützter Zugang für Kunden", ["Trainings- und Ernährungspläne", "SMART-Ziele und Fortschritt", "Tagebuch und Feedback", "Anamnesebogen online statt per E‑Mail"]),
             foot=["<b>Individuelle Pläne:</b> aus der Bibliothek zusammengestellt, nur das Abweichende wird angepasst"],
         ),
         "en": dict(
             k="Client portal and back office for a health coach", h="One application, two areas",
             lib=("Library", "create once, use again and again", ["SMART goals", "Training templates", "Recipes and nutrition strategies"]),
             adm=("Back office", "for the coach", ["Clients with history, goals and plans", "Appointments, also as calendar feed", "Quotes → invoices as PDF", "Blog posts"]),
-            cli=("Client portal", "protected login for clients", ["Fill in health questionnaire online", "Information arrives structured", "No health data by email"]),
+            cli=("Client portal", "protected login for clients", ["Training and nutrition plans", "SMART goals and progress", "Diary and feedback", "Health questionnaire online, not by email"]),
             foot=["<b>Individual plans:</b> put together from the library, only what differs is adjusted"],
         ),
     }[l]

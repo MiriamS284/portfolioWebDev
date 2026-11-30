@@ -56,25 +56,25 @@ Einzelprojekt
 Solo project
 
 ## description.de
-Für Health Coach Karsten Gerth habe ich eine Anwendung mit zwei Bereichen entwickelt. Im Verwaltungsbereich laufen Kunden, Termine, Angebote, Rechnungen und Blogbeiträge zusammen. Seine Kunden haben einen eigenen, geschützten Zugang und füllen dort unter anderem den Anamnesebogen online aus.
+Für Health Coach Karsten Gerth habe ich eine Anwendung mit zwei Bereichen entwickelt. Im Verwaltungsbereich laufen Kunden, Termine, Angebote, Rechnungen und Blogbeiträge zusammen. Seine Kunden haben einen eigenen, geschützten Zugang mit ihren Plänen, Zielen und ihrem Fortschritt und füllen dort auch den Anamnesebogen online aus.
 
 Ziele, Trainings- und Ernährungspläne legt er einmal in einer zentralen Bibliothek an und stellt sie daraus für jeden Kunden zusammen.
 
 ## description.en
-For health coach Karsten Gerth, I built an application with two areas. The back office brings together clients, appointments, quotes, invoices and blog posts. His clients have their own protected login, where they fill in the health questionnaire online, among other things.
+For health coach Karsten Gerth, I built an application with two areas. The back office brings together clients, appointments, quotes, invoices and blog posts. His clients have their own protected login with their plans, goals and progress, where they also fill in the health questionnaire online.
 
 He creates goals, training and nutrition plans once in a central library and puts them together from there for each client.
 
 ## features.de
 Bibliothek für Pläne :: SMART-Ziele, Trainingsvorlagen, Rezepte und Ernährungsstrategien werden einmal angelegt und für jeden Kunden angepasst.
 Angebote und Rechnungen :: Fortlaufend nummeriert und als PDF; ein angenommenes Angebot wird mit einem Klick zur Rechnung.
-Kundenportal :: Geschützter Zugang für Kunden, Anamnesebogen online statt per E-Mail.
+Kundenportal :: Trainings- und Ernährungspläne, SMART-Ziele, Fortschritt, Tagebuch und Feedback; Anamnesebogen online statt per E-Mail.
 Terminkalender :: Termine im Überblick, auch als Abo im eigenen Kalender.
 
 ## features.en
 Plan library :: SMART goals, training templates, recipes and nutrition strategies are created once and adapted for each client.
 Quotes and invoices :: Numbered consecutively and as PDF; an accepted quote becomes an invoice with one click.
-Client portal :: Protected login for clients, health questionnaire online instead of by email.
+Client portal :: Training and nutrition plans, SMART goals, progress, diary and feedback; health questionnaire online instead of by email.
 Appointment calendar :: All appointments at a glance, also as a subscription in your own calendar.
 
 ## challenges.de
