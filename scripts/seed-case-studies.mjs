@@ -10,7 +10,8 @@
  */
 
 import { createClient } from "@sanity/client";
-import { generateKey, markdownToPortableText } from "./lib/markdown-to-portable-text.mjs";
+import { generateKey, markdownToPortableText, uploadImages, imagePaths } from "./lib/markdown-to-portable-text.mjs";
+import { existsSync } from "fs";
 import { readFileSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
@@ -115,9 +116,8 @@ function parseCaseStudies(markdown) {
     });
 }
 
-const caseStudies = parseCaseStudies(
-  readFileSync(join(__dirname, "..", "docs", "relaunch", "case-studies.md"), "utf8")
-);
+const DOCS_DIR = join(__dirname, "..", "docs", "relaunch");
+const caseStudies = parseCaseStudies(readFileSync(join(DOCS_DIR, "case-studies.md"), "utf8"));
 
 // ─── Build Sanity Documents ──────────────────────────────────────────────────
 
@@ -172,6 +172,10 @@ async function main() {
     console.log(`Title: ${doc.title.de}`);
         console.log(`Body DE: ${doc.body.de.length} blocks`);
     console.log(`Body EN: ${doc.body.en.length} blocks`);
+    const images = [...imagePaths(doc.body.de), ...imagePaths(doc.body.en)];
+    for (const img of images)
+      if (!existsSync(join(DOCS_DIR, img))) throw new Error(`${doc.slug.current}: image not found: ${img}`);
+    if (images.length) console.log(`Bilder: ${images.join(", ")}`);
     console.log(`Leistungsbereiche: ${doc.categories.map((c) => c._ref.replace("category-leistung-", "")).join(", ")}`);
   }
 
@@ -186,6 +190,13 @@ async function main() {
 
   const transaction = client.transaction();
   for (const cat of buildCategoryDocuments()) transaction.createIfNotExists(cat);
+  const uploaded = new Map();
+  for (const doc of documents) {
+    await uploadImages(client, doc.body.de, DOCS_DIR, uploaded);
+    await uploadImages(client, doc.body.en, DOCS_DIR, uploaded);
+  }
+  if (uploaded.size) console.log(`🖼  ${uploaded.size} Bilder hochgeladen\n`);
+
   for (const doc of documents) {
     transaction.createOrReplace(doc);
   }

@@ -3,7 +3,8 @@
 Aufbau dieser Datei (das Seed-Skript liest sie direkt ein):
 - `# Case Study N` beginnt ein Dokument, darunter `slug: …` und `categories: …` (Leistungsbereiche, Slugs aus `LEISTUNGSBEREICHE` im Seed-Skript).
 - `## title.de`, `## title.en`, `## excerpt.de`, `## excerpt.en`, `## body.de`, `## body.en` sind die Felder.
-- Im Body wird `###` zu einer H2-Überschrift, `-` zu einer Aufzählung, ```sql / ```typescript zu einem Code-Block.
+- Im Body wird `###` zu einer H2-Überschrift, `-` zu einer Aufzählung, ```sql / ```typescript zu einem Code-Block,
+  `![Alt-Text](graphics/datei.png "Bildunterschrift")` zu einem Bild (wird beim Einspielen hochgeladen).
 - Titel max. 100 Zeichen, Excerpt max. 200 Zeichen (Sanity-Validierung). `publishedAt` setzt Miriam beim Veröffentlichen im Studio.
 - Aufbau jeder Case Study: Auftraggeber/Projekt, Ausgangslage und Zielsetzung, Lösung, Technik, ggf. Betreuung, Ergebnis bzw. Stand.
 - Auftraggeber werden nur mit Freigabe genannt (Case Study 1, Case Study 2 nach Rücksprache). Alle anderen bleiben anonym.
@@ -57,6 +58,8 @@ Zum Portal gehören:
 
 Welche Person welche Inhalte sehen darf, ist direkt in der Datenbank festgelegt. Damit gelten die Regeln an jeder Stelle des Portals. Interne Dokumente liegen in einem privaten Speicher. Ausgeliefert werden sie nur nach einer Berechtigungsprüfung, über Links, die nach wenigen Minuten verfallen. Die Datenbank wird in Frankfurt betrieben.
 
+![Grafik mit drei Gruppen: öffentliche Inhalte für alle, zusätzlich interne Unterlagen für angemeldete Fachkräfte, und die Redaktion, die alles pflegt](graphics/kinderschutz-zugriffsrechte-de.png "Welche Gruppe welche Inhalte sieht")
+
 ### Technik
 
 Das Portal ist mit Next.js und TypeScript entwickelt. Die Daten liegen in einer PostgreSQL-Datenbank bei Supabase, die Zugriffsrechte sind mit Row Level Security abgesichert. Das Datenmodell ist über mehr als 50 Migrationen gewachsen. Automatisierte Tests mit Playwright prüfen die wichtigsten Abläufe, auch auf Barrierefreiheit.
@@ -96,6 +99,8 @@ The portal includes:
 ### Access rights and data protection
 
 Who may see which content is defined directly in the database, so the rules apply everywhere in the portal. Internal documents are kept in private storage. They are only delivered after a permission check, through links that expire after a few minutes. The database is hosted in Frankfurt.
+
+![Diagram with three groups: public content for everyone, additional internal documents for logged-in professionals, and the editorial team that maintains everything](graphics/kinderschutz-zugriffsrechte-en.png "Which group sees which content")
 
 ### Technology
 
@@ -153,6 +158,8 @@ Am meisten Zeit spart die zentrale Bibliothek. Dort legt er SMART-Ziele, Trainin
 
 Seine Kunden haben einen eigenen, geschützten Zugang. Dort füllen sie den Anamnesebogen online aus. Er erhält die Angaben strukturiert zur Auswertung, und die Gesundheitsdaten bleiben in der Anwendung.
 
+![Grafik: Aus der Bibliothek entstehen im Verwaltungsbereich des Coaches individuelle Pläne, Kunden füllen im Kundenportal den Anamnesebogen aus](graphics/coaching-zwei-bereiche-de.png "Eine Anwendung mit zwei Bereichen")
+
 ### Technik
 
 Die Anwendung entstand 2025 mit Next.js und Supabase. Verwaltungsbereich und Kundenportal sind getrennt geschützt, Angebote und Rechnungen werden als PDF erzeugt.
@@ -189,6 +196,8 @@ The back office brings together tasks that would otherwise be spread across many
 The central library saves the most time. He creates SMART goals, training templates, recipes and nutrition strategies there once. For a new client, he puts the plans together from these building blocks and only adjusts what is different for that person.
 
 His clients have their own protected login, where they fill in the health questionnaire online. He receives the information in a structured form for review, and the health data stays inside the application.
+
+![Diagram: in the coach's back office, individual plans are created from the library; clients fill in the health questionnaire in the client portal](graphics/coaching-zwei-bereiche-en.png "One application, two areas")
 
 ### Technology
 
@@ -245,6 +254,8 @@ Dazu kommen klare Rollen: Admins sehen alles, Trainer nur die Kunden, die ihnen 
 
 Jede Änderung an Daten muss dieselben Fragen beantworten: Wer ist angemeldet, mit welcher Rolle, für welchen Coach, mit welchem Recht? Und sind die Eingaben gültig? Diese Prüfungen laufen an einer zentralen Stelle in fester Reihenfolge ab, damit sie in keiner Funktion fehlen können. Zusätzlich sorgt die Datenbank selbst dafür, dass niemand Daten eines anderen Coaches sieht. 64 automatisierte Tests prüfen, ob diese Regeln greifen.
 
+![Grafik: eine gemeinsame Plattform, mehrere Coaches mit getrennten Daten und eigenem Erscheinungsbild, dazu ein Kundenbereich je Coach](graphics/plattform-mandanten-de.png "Mehrere Coaches, getrennte Daten")
+
 ### Technik
 
 Die Plattform ist durchgängig in TypeScript geschrieben und als Monorepo mit Turborepo und pnpm aufgebaut. Website und Anwendung sind getrennt, gemeinsame Teile wie Design, Fachlogik, Datenbankzugriff und E-Mails liegen in eigenen Paketen. Die Mandantentrennung ist mit Row Level Security in der Datenbank umgesetzt. Betrieben wird die Plattform mit Docker und Caddy auf einem eigenen Server in Deutschland.
@@ -276,6 +287,8 @@ On top of that come clear roles: admins see everything, trainers only the client
 ### Security
 
 Every change to data has to answer the same questions: who is logged in, with which role, for which coach, with which permission? And is the input valid? These checks run in one central place in a fixed order, so they cannot be missing from any function. In addition, the database itself ensures that nobody sees another coach's data. 64 automated tests check that these rules hold.
+
+![Diagram: one shared platform, several coaches with separate data and their own branding, plus a client area for each coach](graphics/plattform-mandanten-en.png "Many coaches, separate data")
 
 ### Technology
 
@@ -329,6 +342,8 @@ Das Redaktionssystem ist auf seinen Alltag zugeschnitten:
 
 Zu jedem Konzert trägt er das Programm ein. Beim Veröffentlichen werden markierte Werke automatisch in sein Repertoire übernommen, ohne dass er sie ein zweites Mal erfasst. Das Repertoire kann er jederzeit als PDF herunterladen, in jeder der drei Sprachen und immer auf dem aktuellen Stand. Dazu gibt es ein Handbuch mit Glossar und Schritt-für-Schritt-Anleitungen, geschrieben für jemanden, der sonst wenig mit Technik zu tun hat.
 
+![Grafik: Konzert eintragen, veröffentlichen, markierte Werke werden ins Repertoire übernommen, Repertoire als PDF in drei Sprachen](graphics/pianist-repertoire-de.png "Vom Konzert zum aktuellen Repertoire")
+
 ### Technik
 
 Die Website ist mit Next.js, TypeScript und Tailwind CSS entwickelt. Seiten werden vorab erzeugt und nur neu gebaut, wenn sich Inhalte ändern, deshalb lädt sie schnell. Die Inhalte liegen im Headless CMS Sanity, getrennt von der Darstellung. So kann sich das Design ändern, ohne dass jemand Texte anfassen muss. Die automatische Übernahme ins Repertoire ist als eigene Veröffentlichen-Aktion im CMS umgesetzt.
@@ -361,6 +376,8 @@ The editing system is tailored to his daily routine:
 - Biography, contact and settings exist only once. A second biography cannot be created by accident.
 
 For each concert, he enters the programme. When he publishes, selected works are automatically added to his repertoire, without him having to enter them a second time. He can download the repertoire as a PDF at any time, in any of the three languages and always up to date. There is also a handbook with a glossary and step-by-step instructions, written for someone who otherwise has little to do with technology.
+
+![Diagram: enter a concert, publish, marked works are added to the repertoire, repertoire as PDF in three languages](graphics/pianist-repertoire-en.png "From concert to up-to-date repertoire")
 
 ### Technology
 
@@ -407,6 +424,8 @@ Ein Assistent führt in mehreren Schritten durch Tonalität, Zielgruppe, Themen 
 
 Die Beiträge entstehen auf Knopfdruck und werden in einem Dashboard verwaltet. Dort lassen sie sich überarbeiten, bevor sie veröffentlicht werden. Die Entscheidung, was erscheint, bleibt bei der Person selbst.
 
+![Grafik: Ein Assistent erarbeitet den Stil-Leitfaden, er wird gespeichert und bei jedem Beitrag mitgegeben, der Beitrag wird vor der Veröffentlichung geprüft](graphics/linkedgen-stil-leitfaden-de.png "Der Stil-Leitfaden wird bei jedem Beitrag mitgegeben")
+
 ### Technik
 
 Das Frontend ist mit React (Vite), React Query und styled-components gebaut, das Backend als REST-API mit Node.js und Express. Nutzer, Stil-Leitfäden und Beiträge liegen in MongoDB. Die Anmeldung läuft über JWT, Passwörter werden mit bcrypt gehasht, und Helmet setzt die Sicherheits-Header. Die Texte erzeugt die OpenAI API.
@@ -432,6 +451,8 @@ The goal was an application that helps with writing and makes sure the posts sou
 A wizard guides users step by step through tone, audience, topics and examples. This produces a personal style guide. It is saved and automatically included with every new post, so tone and topics stay consistent across many posts.
 
 Posts are generated at the click of a button and managed in a dashboard, where they can be edited before publishing. The decision about what gets published stays with the person.
+
+![Diagram: a wizard creates the style guide, which is saved and included with every post; each post is reviewed before publishing](graphics/linkedgen-stil-leitfaden-en.png "The style guide is included with every post")
 
 ### Technology
 
