@@ -1,11 +1,12 @@
 # Digital Garden – Beiträge für Sanity (Typ `gardenEntry`)
 
 Aufbau dieser Datei (das Seed-Skript `scripts/seed-garden.mjs` liest sie direkt ein):
-- `# Entry N` beginnt einen Beitrag, darunter `slug:`, `stage:` (seedling | budding | evergreen) und `connected:` (Slugs verknüpfter Notizen).
+- `# Entry N` beginnt einen Beitrag, darunter `slug:`, `stage:` (seedling | budding | evergreen), `connected:` (Slugs verknüpfter Notizen) und optional `id:` (bestehende Sanity-ID; sonst `garden-<slug>`).
 - `## title.de`, `## title.en`, `## excerpt.de`, `## excerpt.en`, `## body.de`, `## body.en` sind die Felder.
 - Im Body: `###` wird H2, `-` Aufzählung, `>` Zitat.
 - Titel max. 100 Zeichen. Beiträge werden als Entwürfe angelegt und im Studio veröffentlicht.
 - Der Gedankengang „Von der Sprache zum Code“ ist als Netz angelegt: eine Ausgangsnotiz und zwei Notizen, die nach und nach wachsen und um weitere ergänzt werden.
+- Einträge 4–6 sind die überarbeiteten älteren Beiträge (bestehende IDs und Slugs, damit Links erhalten bleiben).
 
 ---
 
@@ -226,3 +227,234 @@ Also in 2017, a research paper titled "Attention Is All You Need" was published.
 After around seventy years, the direction has reversed: the machine is learning our language. Whether it also understands what it says is an open question, one I want to return to in a separate note.
 
 For my work, I draw a simple conclusion from this. Language models can take a lot of work off our hands if we know exactly what we expect from them and check their answers. For me, Weizenbaum's warning belongs in every AI project.
+
+---
+
+# Entry 4
+
+id: ab48e358-147d-45e0-a50a-2f0b64734f82
+slug: from-static-page-to-living-architecture
+stage: budding
+connected: web-development-entry-level, from-static-pages-to-scalable-worlds
+
+## title.de
+Wie aus Webseiten Anwendungen wurden
+
+## title.en
+How websites became applications
+
+## excerpt.de
+Die erste Website hatte weder Datenbank noch Gedächtnis. Ein Rundgang durch die Ideen, die aus Dokumenten Anwendungen gemacht haben: Bausteine, Zustand, Rendering, Daten und Infrastruktur.
+
+## excerpt.en
+The first website had neither a database nor a memory. A walk through the ideas that turned documents into applications: components, state, rendering, data and infrastructure.
+
+## body.de
+
+Die erste Website, die Tim Berners-Lee 1991 veröffentlichte, hatte keine Navigation, keine Datenbank und kein Gedächtnis. Sie bestand aus Text und Links. Wer sie aufrief, sah dasselbe wie alle anderen, und die Seite wusste nichts über ihre Besucher.
+
+Heute erwarten wir, dass eine Anwendung weiß, wer wir sind, was wir zuletzt getan haben und was wir sehen dürfen. Dazwischen liegen ein paar Ideen, die ich für das eigentliche Handwerk halte. Die Werkzeuge ändern sich ständig, die Fragen dahinter erstaunlich wenig.
+
+### Nicht alles zweimal bauen
+
+Wer früher eine Website mit zwanzig Seiten pflegte, kopierte Navigation und Fußzeile zwanzigmal. Jede Änderung musste an zwanzig Stellen passieren, und irgendwo vergaß man eine. Daraus entstand ein Grundsatz, der unter dem Kürzel DRY bekannt ist: Don't repeat yourself.
+
+Komponenten sind die Antwort darauf. Ein Button wird einmal gebaut und überall verwendet. Ändert er sich, ändert er sich an einer einzigen Stelle. React hat diesen Gedanken nicht erfunden, ihn aber für sehr viele Entwicklerinnen und Entwickler zur selbstverständlichen Arbeitsweise gemacht.
+
+### Ein Gedächtnis für die Seite
+
+Eine statische Seite erinnert sich an nichts. Sie weiß nicht, ob jemand angemeldet ist oder was im Warenkorb liegt. Diesen Zustand zu verwalten, gehört zu den schwierigsten Aufgaben in einer Anwendung. Die wichtigste Frage dabei lautet: Wo liegt die gültige Fassung einer Information, und wer darf sie ändern? Gibt es fünf Kopien in fünf Komponenten, widersprechen sie sich früher oder später.
+
+### Wann und wo eine Seite entsteht
+
+Lange wurde eine Seite entweder auf dem Server erzeugt oder im Browser zusammengesetzt. Beides hat Vor- und Nachteile. Im Browser wird es flexibel, aber der erste Aufruf dauert länger, und Suchmaschinen sehen anfangs wenig. Vom Server kommt die Seite fertig an, dafür kostet jede Anfrage Rechenzeit. Seiten vorab zu erzeugen, ist am schnellsten, passt aber schlecht zu Inhalten, die sich oft ändern.
+
+Frameworks wie Next.js erlauben heute, das für jeden Teil einer Anwendung einzeln zu entscheiden. Das ist bequem und verlangt zugleich, dass man weiß, warum man sich wie entscheidet.
+
+### Die Daten darunter
+
+Unter jeder Oberfläche liegt eine Datenbank, und von ihr hängt mehr ab, als man sieht. Relationale Datenbanken wie PostgreSQL verlangen eine feste Struktur und belohnen sie mit Verlässlichkeit. Dokumentdatenbanken wie MongoDB sind beweglicher, wenn sich die Form der Daten oft ändert.
+
+Bei Anwendungen mit sensiblen Daten schätze ich besonders, dass sich in PostgreSQL direkt festlegen lässt, wer welche Datensätze sehen darf. Dann gilt die Regel überall, auch wenn im Code einmal etwas übersehen wird.
+
+### Infrastruktur, die man kaum noch sieht
+
+Früher hieß eine Anwendung veröffentlichen, einen Server zu kaufen und ihn selbst zu betreiben. Heute genügt oft ein Klick bei einem Cloud-Anbieter. Das spart viel Zeit, macht aber auch abhängig von Anbietern und ihren Standorten. Für viele Organisationen in Deutschland ist die Frage, wo ihre Daten liegen, keine Nebensache. Deshalb baue ich gerade eigene Infrastruktur in Deutschland auf, auf der Anwendungen betrieben werden können.
+
+### Was bleibt
+
+Next.js wird irgendwann von etwas abgelöst, das wir noch nicht kennen. Die Fragen bleiben: Wo liegt die Wahrheit einer Anwendung? Wann entsteht was? Wer darf was sehen? Wer diese Fragen versteht, kann neue Werkzeuge schnell einordnen.
+
+## body.en
+
+The first website, which Tim Berners-Lee published in 1991, had no navigation, no database and no memory. It consisted of text and links. Anyone who visited it saw the same thing as everyone else, and the page knew nothing about its visitors.
+
+Today, we expect an application to know who we are, what we did last and what we are allowed to see. In between lie a few ideas that I consider the real craft. The tools change constantly; the questions behind them change surprisingly little.
+
+### Don't build everything twice
+
+Anyone who used to maintain a website with twenty pages copied the navigation and footer twenty times. Every change had to be made in twenty places, and somewhere one was forgotten. This gave rise to a principle known by the abbreviation DRY: don't repeat yourself.
+
+Components are the answer. A button is built once and used everywhere. If it changes, it changes in a single place. React did not invent this idea, but it made it the natural way of working for a great many developers.
+
+### A memory for the page
+
+A static page remembers nothing. It does not know whether someone is logged in or what is in the shopping cart. Managing this state is one of the hardest tasks in an application. The most important question is: where does the valid version of a piece of information live, and who may change it? If there are five copies in five components, sooner or later they will contradict each other.
+
+### When and where a page is created
+
+For a long time, a page was either generated on the server or assembled in the browser. Both have advantages and drawbacks. In the browser, things become flexible, but the first load takes longer and search engines initially see little. From the server, the page arrives finished, but every request costs computing time. Generating pages in advance is fastest, but it suits frequently changing content poorly.
+
+Frameworks such as Next.js now let you decide this separately for each part of an application. That is convenient, and at the same time it requires knowing why you decide the way you do.
+
+### The data underneath
+
+Beneath every interface lies a database, and more depends on it than you can see. Relational databases such as PostgreSQL demand a fixed structure and reward it with reliability. Document databases such as MongoDB are more flexible when the shape of the data changes often.
+
+For applications with sensitive data, I particularly value that PostgreSQL lets you define directly who may see which records. Then the rule applies everywhere, even if something is overlooked in the code.
+
+### Infrastructure you hardly see anymore
+
+Publishing an application used to mean buying a server and running it yourself. Today, a click at a cloud provider is often enough. That saves a lot of time, but it also creates dependence on providers and their locations. For many organisations in Germany, where their data is stored is not a side issue. That is why I am currently building my own infrastructure in Germany on which applications can run.
+
+### What remains
+
+Next.js will one day be replaced by something we don't know yet. The questions remain: where does the truth of an application live? When is what created? Who may see what? Anyone who understands these questions can quickly make sense of new tools.
+
+---
+
+# Entry 5
+
+id: 49a516e8-4384-43c7-a813-ae4f68924f11
+slug: from-static-pages-to-scalable-worlds
+stage: seedling
+connected: from-language-to-code, from-static-page-to-living-architecture
+
+## title.de
+Wenn das Wissen nie ganz reicht
+
+## title.en
+When what you know is never quite enough
+
+## excerpt.de
+Über das Gefühl, mit einem Ökosystem nicht Schritt halten zu können, das sich ständig neu erfindet, und warum es hilft, zuerst auf das Problem zu schauen und erst dann auf die Werkzeuge.
+
+## excerpt.en
+On the feeling of not being able to keep up with an ecosystem that keeps reinventing itself, and why it helps to look at the problem first and only then at the tools.
+
+## body.de
+
+Am Anfang ist die Reihenfolge überschaubar: HTML für die Struktur, CSS für die Gestaltung, JavaScript, damit die Seite auf etwas reagiert. Die ersten Zeilen, die im Browser sichtbar werden, haben etwas sehr Befriedigendes. Man schreibt etwas, und es ist da.
+
+Dann kommen die Werkzeuge. React, Next.js, TypeScript, Datenbanken, Anmeldung, Hosting, Container. Jedes davon ist sinnvoll, und jedes bringt eigene Begriffe, eigene Dokumentation und eigene Stolperstellen mit. Irgendwann sitzt man zwischen vielen offenen Tabs und fragt sich, ob man das alles wirklich beherrscht oder nur gut darin ist, an der richtigen Stelle nachzulesen.
+
+### Ein bekanntes Gefühl
+
+Dieses Gefühl hat einen Namen: Impostor-Syndrom. Gemeint ist die Sorge, den eigenen Platz nicht verdient zu haben. In der Softwareentwicklung kennen es viele, auch sehr erfahrene Leute.
+
+Mit der Zeit lernt man, es anders zu lesen. Wer an der Grenze seines Wissens arbeitet, spürt diese Grenze. Das ist unangenehm, heißt aber auch, dass man gerade dazulernt.
+
+### Das Problem zuerst
+
+Was mir am meisten hilft, ist der Blick weg von den Werkzeugen. Die wichtigere Frage ist fast nie, welche Bibliothek gerade am elegantesten ist. Sie lautet: Was braucht dieser Ablauf wirklich? Wer arbeitet damit, was geht heute schief, und was muss eine Lösung leisten, damit sie auch in ein paar Jahren noch trägt?
+
+Sind diese Fragen beantwortet, wird die Wahl der Werkzeuge oft fast nebensächlich. Und man kann sich gezielt in das einarbeiten, was man tatsächlich braucht, statt allem gleichzeitig hinterherzulaufen.
+
+### Gründlich statt schnell
+
+Noch nie war es so leicht, mit wenig Aufwand eine funktionierende Anwendung zu bauen. Fertige Bausteine und Cloud-Dienste nehmen viel Arbeit ab, und KI-Werkzeuge schreiben inzwischen ganze Funktionen. Gerade deshalb halte ich Gründlichkeit für wichtiger als Tempo. Code, den man nicht versteht, kann man nicht verantworten.
+
+Das Gefühl, nicht genug zu wissen, wird vermutlich nie ganz verschwinden. Ich nehme es inzwischen als Zeichen, dass ich noch aufmerksam bin.
+
+## body.en
+
+At the beginning, the order is manageable: HTML for structure, CSS for design, JavaScript so the page reacts to something. The first lines that appear in the browser are deeply satisfying. You write something, and there it is.
+
+Then come the tools. React, Next.js, TypeScript, databases, authentication, hosting, containers. Each of them makes sense, and each brings its own terms, its own documentation and its own pitfalls. At some point, you are sitting between dozens of open tabs, wondering whether you really master all this or are just good at looking things up in the right place.
+
+### A familiar feeling
+
+This feeling has a name: impostor syndrome. It describes the worry of not having earned your place. Many people in software development know it, including very experienced ones.
+
+Over time, you learn to read it differently. Anyone working at the edge of their knowledge feels that edge. It is uncomfortable, but it also means you are learning.
+
+### The problem first
+
+What helps me most is looking away from the tools. The more important question is almost never which library is the most elegant right now. It is: what does this process really need? Who works with it, what goes wrong today, and what does a solution have to do so that it still holds up in a few years?
+
+Once these questions are answered, the choice of tools often becomes almost secondary. And you can learn precisely what you actually need instead of chasing everything at once.
+
+### Thorough rather than fast
+
+It has never been easier to build a working application with little effort. Ready-made building blocks and cloud services take a lot of work off your hands, and AI tools now write entire functions. That is exactly why I consider thoroughness more important than speed. You cannot take responsibility for code you don't understand.
+
+The feeling of not knowing enough will probably never disappear completely. I now take it as a sign that I am still paying attention.
+
+---
+
+# Entry 6
+
+id: fdbf789c-2aa4-4a6f-999f-714589e027c7
+slug: web-development-entry-level
+stage: seedling
+connected: from-static-page-to-living-architecture, from-static-pages-to-scalable-worlds
+
+## title.de
+Einsteigen in ein Web, das nicht stillsteht
+
+## title.en
+Starting out in a web that never stands still
+
+## excerpt.de
+Vom Dokument zum Gespräch: wie sich das Web verändert hat und was das für Menschen bedeutet, die heute mit dem Programmieren beginnen.
+
+## excerpt.en
+From document to conversation: how the web has changed and what that means for people who start programming today.
+
+## body.de
+
+Die ersten Webseiten erinnerten eher an gedruckte Seiten als an Programme. Sie wurden gesetzt wie ein Dokument, mit Überschriften, Absätzen und Links, und sie warteten darauf, gelesen zu werden. Antworten konnten sie nicht.
+
+### Die Seite beginnt zu reagieren
+
+Mit CSS bekam das Web eine Gestalt, mit JavaScript die Fähigkeit, auf Klicks und Eingaben zu reagieren. Einen echten Einschnitt brachte aber eine Technik, die ab Mitte der 2000er-Jahre unter dem Namen Ajax bekannt wurde: Eine Seite konnte im Hintergrund Daten nachladen, ohne sich komplett neu aufzubauen. Auf einmal fühlte sich das Web weniger wie ein Dokument an und mehr wie ein Gespräch.
+
+### In Bausteinen denken
+
+Frameworks wie React, Vue und Angular haben danach vor allem die Denkweise verändert. Eine Oberfläche ist für sie keine Seite, sondern ein System aus Bausteinen, die sich kombinieren, austauschen und erweitern lassen. Wer heute entwickelt, entwirft eher Strukturen als einzelne Seiten.
+
+Next.js stellt dazu eine Frage, die das Web lange begleitet hat: Wo gehört die Logik hin, auf den Server, in den Browser oder irgendwo dazwischen? Die ehrliche Antwort lautet: Es kommt darauf an, und man sollte wissen, wovon.
+
+### Was das für den Einstieg bedeutet
+
+Wer heute mit dem Programmieren beginnt, lernt nicht mehr nur eine Sprache. Man lernt, in Systemen zu denken: Wie fließen Daten, wer darf was ändern, wie verhält sich eine Anwendung, wenn sie wächst? Das ist anspruchsvoll. Gleichzeitig war es nie leichter, an gutes Wissen zu kommen. Dokumentationen sind frei zugänglich, viele Werkzeuge sind Open Source, und die Community teilt erstaunlich viel.
+
+Ich habe 2022 mit der Softwareentwicklung begonnen, nach Jahren in der Übersetzung. Vieles, was ich dort gelernt habe, hilft mir bis heute: genau lesen, nachfragen und Zusammenhänge verstehen, bevor man etwas überträgt.
+
+### Was bleibt
+
+Die Werkzeuge werden sich weiter verändern. Die Neugier, mit der man an ein neues Problem herangeht, und die Sorgfalt, mit der man es löst, bleiben das eigentliche Handwerk.
+
+## body.en
+
+The first web pages resembled printed pages more than programs. They were typeset like a document, with headings, paragraphs and links, and they waited to be read. They could not answer.
+
+### The page begins to respond
+
+CSS gave the web a shape, JavaScript the ability to react to clicks and input. But a real turning point came with a technique that became known as Ajax from the mid-2000s: a page could load data in the background without rebuilding itself completely. Suddenly, the web felt less like a document and more like a conversation.
+
+### Thinking in building blocks
+
+Frameworks such as React, Vue and Angular then changed above all the way of thinking. For them, an interface is not a page but a system of building blocks that can be combined, swapped and extended. Developers today design structures rather than individual pages.
+
+Next.js adds a question that has accompanied the web for a long time: where does the logic belong, on the server, in the browser or somewhere in between? The honest answer is: it depends, and you should know on what.
+
+### What this means for getting started
+
+Anyone who starts programming today no longer learns just a language. You learn to think in systems: how does data flow, who may change what, how does an application behave as it grows? That is demanding. At the same time, it has never been easier to find good knowledge. Documentation is freely available, many tools are open source, and the community shares a remarkable amount.
+
+I started software development in 2022, after years in translation. Much of what I learned there still helps me today: reading closely, asking questions and understanding connections before transferring anything.
+
+### What remains
+
+The tools will keep changing. The curiosity with which you approach a new problem and the care with which you solve it remain the real craft.

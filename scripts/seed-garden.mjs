@@ -59,7 +59,9 @@ const client = createClient({
 
 const STAGES = ["seedling", "budding", "evergreen"];
 
-const entryId = (slug) => `garden-${slug}`;
+// Bestehende Beiträge behalten ihre Sanity-ID (Feld "id:"), neue bekommen garden-<slug>
+const idBySlug = {};
+const entryId = (slug) => idBySlug[slug] || `garden-${slug}`;
 
 // ─── Markdown einlesen ───────────────────────────────────────────────────────
 
@@ -69,6 +71,8 @@ function parseEntries(markdown) {
     .slice(1)
     .map((chunk) => {
       const slug = chunk.match(/^slug:\s*(\S+)/m)?.[1];
+      const id = chunk.match(/^id:\s*(\S+)/m)?.[1];
+      if (slug && id) idBySlug[slug] = id;
       const stage = chunk.match(/^stage:\s*(\S+)/m)?.[1] || "seedling";
       const connected = (chunk.match(/^connected:\s*(.+)$/m)?.[1] || "")
         .split(",")
@@ -103,13 +107,18 @@ const entries = parseEntries(
 
 function buildDocument(e, authorId, existing) {
   const now = new Date().toISOString();
+  // Vorhandene Felder (Thema, Bild, Autor …) übernehmen, nur Texte und Stufe ersetzen
+  const base = existing
+    ? Object.fromEntries(Object.entries(existing).filter(([k]) => !k.startsWith("_")))
+    : {};
   return {
+    ...base,
     _id: `drafts.${entryId(e.slug)}`,
     _type: "gardenEntry",
     title_de: e.title_de,
     title_en: e.title_en,
     slug: { _type: "slug", current: e.slug },
-    ...(authorId ? { author: { _type: "reference", _ref: authorId } } : {}),
+    ...(base.author ? {} : authorId ? { author: { _type: "reference", _ref: authorId } } : {}),
     growthStage: e.stage,
     // Pflanzdatum bleibt beim erneuten Einspielen erhalten
     plantedAt: existing?.plantedAt || now,
@@ -147,7 +156,7 @@ async function main() {
   console.log(`\n🌱 ${selected.length} Garden-Beitr${selected.length === 1 ? "ag" : "äge"}`);
   console.log(`Mode: ${DRY_RUN ? "DRY RUN (no changes)" : "LIVE (will create drafts)"}\n`);
   for (const e of selected) {
-    console.log(`─ ${e.slug} [${e.stage}]`);
+    console.log(`─ ${e.slug} [${e.stage}] → ${entryId(e.slug)}`);
     console.log(`  ${e.title_de}`);
     console.log(`  Blöcke DE/EN: ${markdownToPortableText(e.body_de).length}/${markdownToPortableText(e.body_en).length}`);
     console.log(`  Verknüpft: ${e.connected.join(", ") || "–"}`);
@@ -170,7 +179,7 @@ async function main() {
   const transaction = client.transaction();
   for (const e of selected) {
     const existing = await client.fetch(
-      `*[_id in [$draft, $published]] | order(_updatedAt desc)[0]{ plantedAt }`,
+      `*[_id in [$draft, $published]] | order(_updatedAt desc)[0]`,
       { draft: `drafts.${entryId(e.slug)}`, published: entryId(e.slug) }
     );
     transaction.createOrReplace(buildDocument(e, authorId, existing));
