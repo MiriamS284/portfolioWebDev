@@ -73,7 +73,8 @@ export default async function LocaleLayout({ children, params }) {
   }
 
   setRequestLocale(locale);
-  const messages = await getMessages();
+  // Nur serverseitig genutzte Texte (SEO, Metadaten) nicht an den Browser schicken
+  const { seo: _seo, metadata: _metadata, ...messages } = await getMessages();
 
   return (
     <html lang={locale} className="h-full" suppressHydrationWarning>

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+// LazyMotion lädt nur die benötigten Animationsfunktionen (kleineres Bundle)
+import { LazyMotion, domAnimation, m, AnimatePresence } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { MobileThemeSwitcher } from "./ThemeSwitcher";
@@ -83,9 +84,10 @@ export default function OverlayMenu({ open, onClose, autoCloseMs = 8000 }) {
   }, [open, onClose, autoCloseMs]);
 
   return (
-    <AnimatePresence>
+    <LazyMotion features={domAnimation} strict>
+      <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           ref={rootRef}
           role="dialog"
           aria-modal="true"
@@ -100,7 +102,7 @@ export default function OverlayMenu({ open, onClose, autoCloseMs = 8000 }) {
             aria-hidden="true"
           />
 
-          <motion.div
+          <m.div
             initial={{ y: 30, opacity: 0 }}
             animate={{ y: 0, opacity: 1, transition: { delay: 0.08 } }}
             exit={{ y: 20, opacity: 0 }}
@@ -205,7 +207,7 @@ export default function OverlayMenu({ open, onClose, autoCloseMs = 8000 }) {
                 </div>
               </div>
             </nav>
-          </motion.div>
+          </m.div>
 
           <style jsx>{`
             .menu-link {
@@ -236,9 +238,10 @@ export default function OverlayMenu({ open, onClose, autoCloseMs = 8000 }) {
               width: 60%;
             }
           `}</style>
-        </motion.div>
+        </m.div>
       )}
-    </AnimatePresence>
+      </AnimatePresence>
+    </LazyMotion>
   );
 }
 

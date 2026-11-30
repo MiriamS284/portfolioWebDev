@@ -56,18 +56,6 @@
       "Datenschutz"
     ]
   },
-  "whoIAm": {
-    "eyebrow": "Full-Stack Entwicklerin",
-    "headline": "Ich baue",
-    "headlineAccent": "B2B-Webanwendungen und SaaS-Plattformen",
-    "description": "Projektbezogen, vom ersten Meeting bis zum Live-System. Ich verstehe Anforderungen zu erfassen und technisch umzusetzen."
-  },
-  "cta": {
-    "title": "Lass uns zusammenarbeiten",
-    "description": "Du hast ein Projekt im Kopf? Brauchst Unterstützung bei der Entwicklung? Oder möchtest einfach über Tech und Code sprechen?",
-    "contact": "Kontakt aufnehmen",
-    "viewProjects": "Projekte ansehen"
-  },
   "breadcrumb": {
     "projects": "Projekte",
     "caseStudies": "Case Studies",

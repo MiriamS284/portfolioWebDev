@@ -56,18 +56,6 @@
       "Privacy"
     ]
   },
-  "whoIAm": {
-    "eyebrow": "Full-Stack Developer",
-    "headline": "I build",
-    "headlineAccent": "B2B web applications and SaaS platforms",
-    "description": "Project-focused, from first meeting to live system. I understand how to capture requirements and implement them technically."
-  },
-  "cta": {
-    "title": "Let's work together",
-    "description": "Have a project in mind? Need help with development? Or just want to talk about tech and code?",
-    "contact": "Get in touch",
-    "viewProjects": "View projects"
-  },
   "breadcrumb": {
     "projects": "Projects",
     "caseStudies": "Case Studies",
