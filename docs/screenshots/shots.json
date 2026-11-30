@@ -1,0 +1,150 @@
+{
+  "_hinweis": "Nur Demo-Daten aufnehmen: keine echten Namen, Gesundheits- oder Kundendaten. Ports an die laufenden Dev-Server anpassen (Coaching 3000, Kinderschutz 3001, Pianist 3002). DEMO-ID durch die ID eines Demo-Kunden ersetzen.",
+  "viewports": {
+    "desktop": {
+      "width": 1600,
+      "height": 1000
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "isMobile": true,
+      "deviceScaleFactor": 2
+    }
+  },
+  "shots": [
+    {
+      "project": "coaching",
+      "name": "dashboard",
+      "url": "http://localhost:3000/admin/dashboard",
+      "viewports": [
+        "desktop"
+      ],
+      "auth": "coaching-admin"
+    },
+    {
+      "project": "coaching",
+      "name": "kunde-training",
+      "url": "http://localhost:3000/admin/dashboard/customers/DEMO-ID/training",
+      "viewports": [
+        "desktop"
+      ],
+      "auth": "coaching-admin"
+    },
+    {
+      "project": "coaching",
+      "name": "bibliothek",
+      "url": "http://localhost:3000/admin/dashboard/collection",
+      "viewports": [
+        "desktop"
+      ],
+      "auth": "coaching-admin"
+    },
+    {
+      "project": "coaching",
+      "name": "rechnungen",
+      "url": "http://localhost:3000/admin/dashboard/invoices",
+      "viewports": [
+        "desktop"
+      ],
+      "auth": "coaching-admin"
+    },
+    {
+      "project": "coaching",
+      "name": "portal-training",
+      "url": "http://localhost:3000/login/portal/training",
+      "viewports": [
+        "mobile"
+      ],
+      "auth": "coaching-kunde"
+    },
+    {
+      "project": "coaching",
+      "name": "portal-fortschritt",
+      "url": "http://localhost:3000/login/portal/progress",
+      "viewports": [
+        "mobile"
+      ],
+      "auth": "coaching-kunde"
+    },
+    {
+      "project": "kinderschutz",
+      "name": "startseite",
+      "url": "http://localhost:3001/de",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ]
+    },
+    {
+      "project": "kinderschutz",
+      "name": "familiennavi",
+      "url": "http://localhost:3001/de/familiennavi",
+      "viewports": [
+        "desktop"
+      ],
+      "waitFor": ".leaflet-container",
+      "delay": 1500
+    },
+    {
+      "project": "kinderschutz",
+      "name": "termine",
+      "url": "http://localhost:3001/de/termine",
+      "viewports": [
+        "desktop"
+      ]
+    },
+    {
+      "project": "kinderschutz",
+      "name": "angebote-eltern",
+      "url": "http://localhost:3001/de/angebote/eltern",
+      "viewports": [
+        "mobile"
+      ]
+    },
+    {
+      "project": "kinderschutz",
+      "name": "redaktion",
+      "url": "http://localhost:3001/admin/dashboard",
+      "viewports": [
+        "desktop"
+      ],
+      "auth": "kinderschutz-redaktion"
+    },
+    {
+      "project": "pianist",
+      "name": "startseite",
+      "url": "http://localhost:3002/de",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ]
+    },
+    {
+      "project": "pianist",
+      "name": "repertoire",
+      "url": "http://localhost:3002/de/repertoire",
+      "viewports": [
+        "desktop"
+      ]
+    },
+    {
+      "project": "pianist",
+      "name": "konzerte-ru",
+      "url": "http://localhost:3002/ru/concerts",
+      "viewports": [
+        "mobile"
+      ]
+    },
+    {
+      "project": "pianist",
+      "name": "redaktionssystem",
+      "url": "http://localhost:3002/studio",
+      "viewports": [
+        "desktop"
+      ],
+      "auth": "pianist-studio",
+      "delay": 2500
+    }
+  ]
+}
