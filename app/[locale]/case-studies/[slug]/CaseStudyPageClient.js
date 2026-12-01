@@ -28,7 +28,7 @@ export default function CaseStudyPageClient({ post }) {
         style={{ background: "var(--bg)", color: "var(--ink)" }}
       >
         <section className="py-16 md:py-24">
-          <div className="mx-auto max-w-5xl px-6">
+          <div className="mx-auto max-w-5xl px-6 lg:pl-56 min-[1460px]:pl-6">
             <Breadcrumb section="case-studies" title={title} />
 
             {post.categories?.length > 0 && (
@@ -88,7 +88,7 @@ export default function CaseStudyPageClient({ post }) {
 
         {post.mainImage?.asset && (
           <section className="pb-16">
-            <div className="mx-auto max-w-5xl px-6">
+            <div className="mx-auto max-w-5xl px-6 lg:pl-56 min-[1460px]:pl-6">
               <div className="relative aspect-video rounded-2xl overflow-hidden">
                 <Image
                   src={imagePresets.hero(post.mainImage).url()}
@@ -103,7 +103,7 @@ export default function CaseStudyPageClient({ post }) {
         )}
 
         <section className="pb-24">
-          <div className="mx-auto max-w-5xl px-6">
+          <div className="mx-auto max-w-5xl px-6 lg:pl-56 min-[1460px]:pl-6">
             <div
               className="prose prose-lg max-w-none"
               style={{
