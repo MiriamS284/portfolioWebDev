@@ -353,7 +353,7 @@ Ziel war eine moderne, schnelle Webpräsenz auf Deutsch, Englisch und Russisch, 
 
 Für Konzerte, Repertoire, Aufnahmen, Pressestimmen und die Biografie gibt es ein eigenes Datenmodell, durchgehend in drei Sprachen. Die vorhandenen Inhalte habe ich per Skript übernommen. Die russischen Empfehlungsschreiben habe ich selbst ins Deutsche und Englische übersetzt.
 
-Das Redaktionssystem ist auf seinen Alltag zugeschnitten:
+Über das Redaktionssystem pflegt er die komplette Website selbst: Konzerte, Repertoire, Aufnahmen, Pressestimmen und Empfehlungen, Biografie, Kontakt und Einstellungen. Es ist auf seinen Alltag zugeschnitten:
 
 - Es ist in die Website eingebunden und über eine eigene Adresse erreichbar. Zusätzliche Software braucht er nicht.
 - Was er oft pflegt, Konzerte und Pressestimmen, steht in der Navigation oben. Seltene Einstellungen stehen unten.
@@ -370,7 +370,7 @@ Die Website ist mit Next.js, TypeScript und Tailwind CSS entwickelt. Seiten werd
 
 ### Ergebnis
 
-Der Pianist pflegt seine Website selbst, in drei Sprachen und auf jedem Gerät gut lesbar. Ein neues Konzert einzutragen genügt, damit Programm und Repertoire aktuell sind. Für Veranstalter hat er sein Repertoire jederzeit als aktuelles PDF zur Hand.
+Der Pianist pflegt seine komplette Website selbst, in drei Sprachen und auf jedem Gerät gut lesbar. Ein neues Konzert einzutragen genügt, damit Programm und Repertoire aktuell sind. Für Veranstalter hat er sein Repertoire jederzeit als aktuelles PDF zur Hand.
 
 ## body.en
 
@@ -388,7 +388,7 @@ The goal was a modern, fast web presence in German, English and Russian that he 
 
 Concerts, repertoire, recordings, reviews and the biography each have their own data model, in three languages throughout. I migrated the existing content by script. I translated the Russian letters of recommendation into German and English myself.
 
-The editing system is tailored to his daily routine:
+Through the editing system, he maintains the entire website himself: concerts, repertoire, recordings, reviews and endorsements, biography, contact and settings. It is tailored to his daily routine:
 
 - It is built into the website and reachable at its own address. He doesn't need any additional software.
 - What he updates often, concerts and reviews, is at the top of the navigation. Rarely used settings are at the bottom.
@@ -405,7 +405,7 @@ The website is built with Next.js, TypeScript and Tailwind CSS. Pages are genera
 
 ### Outcome
 
-The pianist maintains his website himself, in three languages and easy to read on any device. Entering a new concert is enough to keep programme and repertoire up to date. For promoters, he always has his repertoire to hand as a current PDF.
+The pianist maintains his entire website himself, in three languages and easy to read on any device. Entering a new concert is enough to keep programme and repertoire up to date. For promoters, he always has his repertoire to hand as a current PDF.
 
 ---
 

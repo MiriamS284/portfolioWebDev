@@ -13,7 +13,19 @@ Aufbau:
 - `features`: eine Zeile je Funktion im Format `Titel :: Beschreibung`.
 - `learnings`: eine Zeile je Punkt, mit `- ` beginnend.
 - `description` und `challenges`: Markdown (`###` = Zwischenüberschrift, `-` = Aufzählung).
-- Bestehende Projekte werden als Entwurf überschrieben, Logo, Titelbild, Galerie und Links bleiben erhalten.
+- Medien (optional, Pfade relativ zu `docs/`):
+  - `logo: screenshots/<projekt>/logo.png` und `cover: screenshots/<projekt>/<datei>.png` als Metadaten
+  - `## gallery.de` / `## gallery.en`: höchstens 3 Einblicke, je Zeile `pfad :: Alt-Text :: Bildunterschrift`,
+    in beiden Sprachen in derselben Reihenfolge. Handy-Screenshots (Hochformat) erscheinen nebeneinander.
+  - Beispiel:
+    ```
+    ## gallery.de
+    screenshots/coaching/bibliothek-desktop.png :: Bibliothek mit Trainingsvorlagen :: Pläne entstehen aus Vorlagen der Bibliothek
+    ## gallery.en
+    screenshots/coaching/bibliothek-desktop.png :: Library with training templates :: Plans are built from library templates
+    ```
+- Bestehende Projekte werden als Entwurf überschrieben. Logo, Titelbild, Galerie und Links bleiben erhalten,
+  solange sie hier nicht angegeben sind; angegebene Medien ersetzen die bisherigen.
 
 Grundsatz: nur belegbare Angaben, keine Zahlen ohne Quelle. Ausführliches steht in der Case Study.
 
@@ -309,20 +321,20 @@ Einzelprojekt
 Solo project
 
 ## description.de
-Die WordPress-Seite eines international auftretenden Konzertpianisten habe ich durch eine moderne, dreisprachige Website ersetzt, auf Deutsch, Englisch und Russisch. Er pflegt Konzerte, Repertoire, Aufnahmen und Pressestimmen selbst, in einem Redaktionssystem, das auf seinen Alltag zugeschnitten ist.
+Die WordPress-Seite eines international auftretenden Konzertpianisten habe ich durch eine moderne, dreisprachige Website ersetzt, auf Deutsch, Englisch und Russisch. Die komplette Website pflegt er selbst: Konzerte, Repertoire, Aufnahmen, Pressestimmen und Empfehlungen, Biografie, Kontakt und Einstellungen, in einem Redaktionssystem, das auf seinen Alltag zugeschnitten ist.
 
 ## description.en
-I replaced the WordPress site of an internationally performing concert pianist with a modern, trilingual website in German, English and Russian. He maintains concerts, repertoire, recordings and reviews himself, in an editing system tailored to his daily routine.
+I replaced the WordPress site of an internationally performing concert pianist with a modern, trilingual website in German, English and Russian. He maintains the entire website himself: concerts, repertoire, recordings, reviews and endorsements, biography, contact and settings, in an editing system tailored to his daily routine.
 
 ## features.de
-Eigenes Redaktionssystem :: In die Website eingebunden; was oft gepflegt wird, steht oben, lange Formulare sind in Reiter aufgeteilt.
+Vollständiges Redaktionssystem :: Alle Inhalte der Website an einem Ort, direkt in die Seite eingebunden; was oft gepflegt wird, steht oben.
 Konzert eintragen, Repertoire pflegt sich mit :: Beim Veröffentlichen werden markierte Werke automatisch ins Repertoire übernommen.
 Repertoire als PDF :: Jederzeit aktuell und in jeder der drei Sprachen herunterladbar.
 Drei Sprachen :: Alle Inhalte auf Deutsch, Englisch und Russisch, aus einem gemeinsamen Datenmodell.
 Handbuch :: Schritt-für-Schritt-Anleitungen und Glossar für die Pflege ohne technische Vorkenntnisse.
 
 ## features.en
-Custom editing system :: Built into the website; frequently updated content is at the top, long forms are split into tabs.
+Complete editing system :: All website content in one place, built directly into the site; frequently updated content is at the top.
 Enter a concert, the repertoire updates itself :: When publishing, selected works are automatically added to the repertoire.
 Repertoire as PDF :: Always up to date and downloadable in each of the three languages.
 Three languages :: All content in German, English and Russian, from one shared data model.
@@ -343,10 +355,10 @@ After a concert, new pieces should also appear in the repertoire without being e
 I migrated the existing content from the old site by script. I translated Russian letters of recommendation into German and English myself.
 
 ## results.de
-Der Pianist pflegt seine Website selbst, in drei Sprachen und auf jedem Gerät gut lesbar. Sein Repertoire hat er für Veranstalter jederzeit als aktuelles PDF zur Hand.
+Der Pianist pflegt seine komplette Website selbst, in drei Sprachen und auf jedem Gerät gut lesbar. Sein Repertoire hat er für Veranstalter jederzeit als aktuelles PDF zur Hand.
 
 ## results.en
-The pianist maintains his website himself, in three languages and easy to read on any device. He always has his repertoire to hand as a current PDF for promoters.
+The pianist maintains his entire website himself, in three languages and easy to read on any device. He always has his repertoire to hand as a current PDF for promoters.
 
 ## learnings.de
 - Ein Redaktionssystem an die Person anpassen, die es täglich nutzt

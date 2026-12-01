@@ -153,7 +153,10 @@
     "close": "Close",
     "prev": "Previous",
     "next": "Next",
-    "caseStudyLink": "Read the full case study"
+    "caseStudyLink": "Read the full case study",
+    "insights": "Insights",
+    "enlarge": "Enlarge",
+    "watchDemo": "Watch demo"
   },
   "caseStudies": {
     "title": "Case Studies",

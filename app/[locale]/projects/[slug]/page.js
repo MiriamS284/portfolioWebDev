@@ -6,7 +6,7 @@ import { projectBySlugQuery } from "@/lib/sanity/queries";
 import Footer from "@/app/_components/layout/Footer";
 import ProjectHero from "@/app/_components/projects/ProjectHero";
 import ProjectContent from "@/app/_components/projects/ProjectContent";
-import ProjectGallery from "@/app/_components/projects/ProjectGallery";
+import ProjectInsights from "@/app/_components/projects/ProjectInsights";
 import ProjectNav from "@/app/_components/projects/ProjectNav";
 
 export async function generateMetadata({ params }) {
@@ -42,8 +42,8 @@ export default async function ProjectPage({ params }) {
 
       <main style={{ background: "var(--bg)" }}>
         <ProjectHero project={project} />
+        <ProjectInsights images={project.images} video={project.videoDemo} />
         <ProjectContent project={project} />
-        <ProjectGallery images={project.images} />
         <ProjectNav
           prevProject={project.prevProject}
           nextProject={project.nextProject}
