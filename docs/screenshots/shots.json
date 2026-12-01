@@ -14,6 +14,56 @@
   },
   "shots": [
     {
+      "project": "kinderschutz",
+      "name": "startseite",
+      "url": "https://kinderschutz-fruehe-hilfen-abg.vercel.app/de",
+      "viewports": [
+        "desktop"
+      ]
+    },
+    {
+      "project": "kinderschutz",
+      "name": "familiennavi",
+      "url": "https://kinderschutz-fruehe-hilfen-abg.vercel.app/de/familiennavi",
+      "viewports": [
+        "desktop"
+      ],
+      "waitFor": ".leaflet-container",
+      "delay": 2000
+    },
+    {
+      "project": "kinderschutz",
+      "name": "angebote-eltern",
+      "url": "https://kinderschutz-fruehe-hilfen-abg.vercel.app/de/angebote/eltern",
+      "viewports": [
+        "mobile"
+      ]
+    },
+    {
+      "project": "pianist",
+      "name": "startseite",
+      "url": "https://musician-web-app.vercel.app/de",
+      "viewports": [
+        "desktop"
+      ]
+    },
+    {
+      "project": "pianist",
+      "name": "repertoire",
+      "url": "https://musician-web-app.vercel.app/de/repertoire",
+      "viewports": [
+        "desktop"
+      ]
+    },
+    {
+      "project": "pianist",
+      "name": "konzerte-ru",
+      "url": "https://musician-web-app.vercel.app/ru/concerts",
+      "viewports": [
+        "mobile"
+      ]
+    },
+    {
       "project": "coaching",
       "name": "dashboard",
       "url": "http://localhost:3000/admin/dashboard",
@@ -69,72 +119,12 @@
     },
     {
       "project": "kinderschutz",
-      "name": "startseite",
-      "url": "http://localhost:3001/de",
-      "viewports": [
-        "desktop",
-        "mobile"
-      ]
-    },
-    {
-      "project": "kinderschutz",
-      "name": "familiennavi",
-      "url": "http://localhost:3001/de/familiennavi",
-      "viewports": [
-        "desktop"
-      ],
-      "waitFor": ".leaflet-container",
-      "delay": 1500
-    },
-    {
-      "project": "kinderschutz",
-      "name": "termine",
-      "url": "http://localhost:3001/de/termine",
-      "viewports": [
-        "desktop"
-      ]
-    },
-    {
-      "project": "kinderschutz",
-      "name": "angebote-eltern",
-      "url": "http://localhost:3001/de/angebote/eltern",
-      "viewports": [
-        "mobile"
-      ]
-    },
-    {
-      "project": "kinderschutz",
       "name": "redaktion",
       "url": "http://localhost:3001/admin/dashboard",
       "viewports": [
         "desktop"
       ],
       "auth": "kinderschutz-redaktion"
-    },
-    {
-      "project": "pianist",
-      "name": "startseite",
-      "url": "http://localhost:3002/de",
-      "viewports": [
-        "desktop",
-        "mobile"
-      ]
-    },
-    {
-      "project": "pianist",
-      "name": "repertoire",
-      "url": "http://localhost:3002/de/repertoire",
-      "viewports": [
-        "desktop"
-      ]
-    },
-    {
-      "project": "pianist",
-      "name": "konzerte-ru",
-      "url": "http://localhost:3002/ru/concerts",
-      "viewports": [
-        "mobile"
-      ]
     },
     {
       "project": "pianist",

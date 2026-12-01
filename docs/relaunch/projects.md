@@ -36,6 +36,7 @@ Grundsatz: nur belegbare Angaben, keine Zahlen ohne Quelle. Ausführliches steht
 
 id: 014db91c-5c4b-404a-bf47-2771a10d9cb5
 slug: personal-trainer-management-platform
+logo: screenshots/coaching/logo.png
 year: 2025
 order: 1
 projectType: client-work
@@ -203,6 +204,7 @@ The application was fully implemented and handed over to the client.
 
 id: project-fachportal-kinderschutz
 slug: fachportal-kinderschutz-altenburger-land
+live: https://kinderschutz-fruehe-hilfen-abg.vercel.app/de
 year: 2026
 order: 0
 projectType: client-work
@@ -288,6 +290,7 @@ One shared place instead of several portals. The editorial team maintains conten
 
 id: project-webpraesenz-konzertpianist
 slug: webpraesenz-konzertpianist
+live: https://musician-web-app.vercel.app/de
 year: 2026
 order: 3
 projectType: client-work
@@ -379,6 +382,7 @@ The pianist maintains his entire website himself, in three languages and easy to
 
 id: project-plattform-fuer-coaches
 slug: plattform-fuer-coaches
+logo: screenshots/coaching/logo.png
 year: 2026
 order: 2
 projectType: web-app
