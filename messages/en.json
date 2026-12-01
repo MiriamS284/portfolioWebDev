@@ -139,10 +139,10 @@
     "year": "Year",
     "duration": "Duration",
     "stack": "Tech Stack",
-    "client": "Client",
-    "server": "Server",
-    "data": "Data",
-    "devops": "DevOps",
+    "client": "Frontend",
+    "server": "Backend and integrations",
+    "data": "Data and security",
+    "devops": "Operations",
     "tools": "Tools",
     "description": "Description",
     "features": "Features",
@@ -156,7 +156,10 @@
     "caseStudyLink": "Read the full case study",
     "insights": "Insights",
     "enlarge": "Enlarge",
-    "watchDemo": "Watch demo"
+    "watchDemo": "Watch demo",
+    "quality": "Quality and testing",
+    "liveWebsite": "Live website",
+    "demo": "View demo"
   },
   "caseStudies": {
     "title": "Case Studies",

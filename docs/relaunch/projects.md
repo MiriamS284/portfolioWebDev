@@ -5,7 +5,8 @@ Das Seed-Skript `scripts/seed-projects.mjs` liest diese Datei direkt ein.
 Aufbau:
 - `# Project N` beginnt ein Projekt. Darunter Metadaten als `schlüssel: wert`:
   - `id` (bestehende Sanity-ID oder neue), `slug`, `year`, `order`, `projectType`, `status`, `mediaType`
-  - `caseStudy` (Slug der passenden Case Study), `live`, `github`
+  - `caseStudy` (Slug der passenden Case Study), optional `live`, `github`, `demo` (z. B. Vercel-Vorschau);
+    Links erscheinen nur, wenn sie hier oder im Studio eingetragen sind
   - `stack` (max. 5, kommagetrennt), `technologies` (kommagetrennt)
   - `clear` (optional): Felder, die geleert werden, z. B. `problem, solution`
 - Felder je Sprache: `## title.de`, `## tagline.de` (max. 80 Zeichen), `## role.de`, `## teamSize.de`, `## description.de`,
@@ -209,7 +210,7 @@ status: dev
 mediaType: text
 caseStudy: fachportal-netzwerk-kinderschutz-fruehe-hilfen
 stack: Next.js, TypeScript, Supabase, Playwright
-technologies: Next.js, TypeScript, Supabase (PostgreSQL), Row Level Security, Tailwind CSS, next-intl, Leaflet, Tiptap, React Hook Form, Zod, Playwright, axe-core
+technologies: Next.js, TypeScript, Tailwind CSS, next-intl, Leaflet, Tiptap, React Hook Form, Jose (JWT), bcrypt, Supabase (PostgreSQL), Row Level Security, Vercel, Zod, Playwright, axe-core
 
 ## title.de
 Fachportal Netzwerk Kinderschutz & Frühe Hilfen

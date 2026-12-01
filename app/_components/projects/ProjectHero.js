@@ -87,7 +87,7 @@ export default function ProjectHero({ project }) {
                 className="hover:text-[var(--accent)] transition-colors"
                 style={{ color: "var(--ink)" }}
               >
-                Live Website →
+                {t("liveWebsite")} →
               </a>
             )}
             {project.links.github && (
@@ -109,7 +109,7 @@ export default function ProjectHero({ project }) {
                 className="hover:text-[var(--accent)] transition-colors"
                 style={{ color: "var(--muted)" }}
               >
-                Demo →
+                {t("demo")} →
               </a>
             )}
           </div>
@@ -126,114 +126,17 @@ export default function ProjectHero({ project }) {
 function TechArchitecture({ technologies }) {
   const t = useTranslations("projectDetail");
 
+  // Einheitliche Gruppen für alle Referenzen; die erste passende Regel gewinnt
+  const RULES = [
+    ["quality", ["playwright", "vitest", "jest", "axe", "zod", "biome", "eslint", "testing library"]],
+    ["data", ["supabase", "postgres", "mongo", "mongoose", "sanity", "prisma", "row level security", "redis", "mysql", "sqlite"]],
+    ["devops", ["docker", "caddy", "nginx", "linux", "vercel", "turborepo", "pnpm", "kubernetes", "github actions", "hetzner", "strato", "server"]],
+    ["server", ["node", "express", "jwt", "jose", "openai", "claude", "anthropic", "stripe", "resend", "argon2", "bcrypt", "helmet", "api", "server actions", "graphql"]],
+  ];
   const categorize = (tech) => {
     const lower = tech.toLowerCase();
-
-    if (
-      [
-        "react",
-        "next",
-        "vue",
-        "angular",
-        "svelte",
-        "tailwind",
-        "css",
-        "html",
-        "framer",
-        "typescript",
-        "javascript",
-        "sass",
-        "scss",
-        "chakra",
-        "material",
-        "bootstrap",
-        "redux",
-        "zustand",
-        "motion",
-      ].some((t) => lower.includes(t))
-    ) {
-      return "client";
-    }
-
-    if (
-      [
-        "node",
-        "express",
-        "django",
-        "flask",
-        "rails",
-        "php",
-        "laravel",
-        "api",
-        "graphql",
-        "rest",
-        "nest",
-        "fastapi",
-        "spring",
-        "jwt",
-        "auth",
-        "passport",
-      ].some((t) => lower.includes(t))
-    ) {
-      return "server";
-    }
-
-    if (
-      [
-        "postgres",
-        "mysql",
-        "mongo",
-        "redis",
-        "firebase",
-        "supabase",
-        "sanity",
-        "prisma",
-        "sqlite",
-        "database",
-        "sql",
-        "nosql",
-        "contentful",
-        "strapi",
-      ].some((t) => lower.includes(t))
-    ) {
-      return "data";
-    }
-
-    if (
-      [
-        "docker",
-        "nginx",
-        "pm2",
-        "linux",
-        "ubuntu",
-        "debian",
-        "aws",
-        "azure",
-        "gcp",
-        "vercel",
-        "netlify",
-        "heroku",
-        "digitalocean",
-        "kubernetes",
-        "k8s",
-        "ci/cd",
-        "github actions",
-        "jenkins",
-        "terraform",
-        "ansible",
-        "cloudflare",
-        "ssl",
-        "https",
-        "server",
-        "vps",
-        "hosting",
-        "deployment",
-      ].some((t) => lower.includes(t))
-    ) {
-      return "devops";
-    }
-
-    return "tools";
+    for (const [cat, keys] of RULES) if (keys.some((k) => lower.includes(k))) return cat;
+    return "client";
   };
 
   const categories = {
@@ -241,7 +144,7 @@ function TechArchitecture({ technologies }) {
     server: { label: t("server"), items: [] },
     data: { label: t("data"), items: [] },
     devops: { label: t("devops"), items: [] },
-    tools: { label: t("tools"), items: [] },
+    quality: { label: t("quality"), items: [] },
   };
 
   technologies.forEach((tech) => {
