@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { urlFor } from "@/lib/sanity";
+import ProjectMonogram from "./ProjectMonogram";
 
 export default function ProjectCard({ project }) {
   const locale = useLocale();
@@ -18,7 +19,7 @@ export default function ProjectCard({ project }) {
       className="group flex items-start gap-4 py-4 border-b transition-colors"
       style={{ borderColor: "var(--border)" }}
     >
-      {project.logo && (
+      {project.logo?.asset ? (
         <div className="relative w-12 h-12 flex-shrink-0">
           <Image
             src={urlFor(project.logo).width(96).height(96).url()}
@@ -27,6 +28,8 @@ export default function ProjectCard({ project }) {
             className="object-contain logo-adaptive"
           />
         </div>
+      ) : (
+        <ProjectMonogram title={title} className="w-12 h-12 text-sm flex-shrink-0" />
       )}
 
       <div className="flex-1 min-w-0">

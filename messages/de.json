@@ -153,7 +153,10 @@
     "close": "Schließen",
     "prev": "Zurück",
     "next": "Weiter",
-    "caseStudyLink": "Zur ausführlichen Case Study"
+    "caseStudyLink": "Zur ausführlichen Case Study",
+    "insights": "Einblicke",
+    "enlarge": "Vergrößern",
+    "watchDemo": "Demo ansehen"
   },
   "caseStudies": {
     "title": "Case Studies",

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { urlFor } from "@/lib/sanity";
 import Breadcrumb from "@/app/_components/shared/Breadcrumb";
+import ProjectMonogram from "./ProjectMonogram";
 
 export default function ProjectHero({ project }) {
   const locale = useLocale();
@@ -17,7 +18,7 @@ export default function ProjectHero({ project }) {
           title={project.title?.[locale] || project.title?.de}
         />
 
-        {project.logo && (
+        {project.logo?.asset ? (
           <div className="relative w-20 h-20 sm:w-24 sm:h-24 mb-8 group cursor-pointer">
             <Image
               src={urlFor(project.logo).width(192).height(192).url()}
@@ -27,6 +28,11 @@ export default function ProjectHero({ project }) {
               priority
             />
           </div>
+        ) : (
+          <ProjectMonogram
+            title={project.title?.[locale] || project.title?.de}
+            className="w-20 h-20 sm:w-24 sm:h-24 mb-8 text-xl"
+          />
         )}
 
         <h1
