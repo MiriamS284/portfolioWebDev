@@ -8,7 +8,7 @@ Aufbau:
   - `caseStudy` (Slug der passenden Case Study), `live`, `github`
   - `stack` (max. 5, kommagetrennt), `technologies` (kommagetrennt)
   - `clear` (optional): Felder, die geleert werden, z. B. `problem, solution`
-- Felder je Sprache: `## title.de`, `## tagline.de`, `## role.de`, `## teamSize.de`, `## description.de`,
+- Felder je Sprache: `## title.de`, `## tagline.de` (max. 80 Zeichen), `## role.de`, `## teamSize.de`, `## description.de`,
   `## features.de`, `## challenges.de`, `## results.de`, `## learnings.de` (und jeweils `.en`).
 - `features`: eine Zeile je Funktion im Format `Titel :: Beschreibung`.
 - `learnings`: eine Zeile je Punkt, mit `- ` beginnend.
@@ -38,10 +38,10 @@ Kundenportal und Verwaltung für einen Health Coach
 Client portal and back office for a health coach
 
 ## tagline.de
-Termine, Angebote, Rechnungen, Kundendaten und individuelle Pläne in einer Anwendung
+Termine, Angebote, Rechnungen, Kunden und Pläne in einer Anwendung
 
 ## tagline.en
-Appointments, quotes, invoices, client data and individual plans in one application
+Appointments, quotes, invoices, clients and plans in one application
 
 ## role.de
 Konzept, Entwicklung und Betreuung
@@ -206,10 +206,10 @@ Fachportal Netzwerk Kinderschutz & Frühe Hilfen
 Specialist portal for the Child Protection & Early Support Network
 
 ## tagline.de
-Angebote, Termine und Anlaufstellen für Familien und Fachkräfte im Altenburger Land, mit geschütztem Bereich
+Angebote, Termine und Anlaufstellen für Familien und Fachkräfte an einem Ort
 
 ## tagline.en
-Services, events and contact points for families and professionals in Altenburger Land, with a protected area
+Services, events and contact points for families and professionals
 
 ## role.de
 Konzept, Entwicklung, Wartung und Weiterentwicklung
@@ -291,10 +291,10 @@ Webpräsenz für einen Konzertpianisten
 Web presence for a concert pianist
 
 ## tagline.de
-Dreisprachige Website mit eigenem Redaktionssystem und automatisch gepflegtem Repertoire
+Dreisprachige Website mit eigenem Redaktionssystem und Repertoire-PDF
 
 ## tagline.en
-Trilingual website with its own editing system and an automatically maintained repertoire
+Trilingual website with its own editing system and repertoire PDF
 
 ## role.de
 Konzept, Entwicklung, Datenübernahme und Übersetzung
@@ -382,10 +382,10 @@ Mandantenfähige Plattform für Coaches
 Multi-tenant platform for coaches
 
 ## tagline.de
-Eine Plattform für mehrere Coaches mit getrennten Daten, Kundenbereich mit Fortschritt und geplanter KI-Unterstützung
+Plattform für viele Coaches: getrennte Daten, Kundenbereich, Fortschritt
 
 ## tagline.en
-A platform for several coaches with separate data, a client area with progress tracking and planned AI support
+A platform for many coaches: separate data, client area, progress
 
 ## role.de
 Konzept, Architektur, Entwicklung und Betrieb
