@@ -92,10 +92,10 @@ Coach and clients work in the same application but see different things. Login u
 Quotes and invoices are generated as PDFs on the server. Clients can also export plans directly in the browser. Both paths had to produce the same look.
 
 ## results.de
-Die Anwendung ist im Einsatz und wird von mir betreut. Aus der Arbeit damit entsteht derzeit eine Plattform für mehrere Coaches.
+Die Anwendung ist im Einsatz und wird von mir betreut. Aus der Arbeit damit entsteht derzeit eine Plattform für mehrere Coaches, mit ausgebautem Kundenbereich und geplanter KI-Unterstützung für Pläne und Auswertungen.
 
 ## results.en
-The application is in use and I look after it. Working with it has led to a platform for several coaches, which is currently in development.
+The application is in use and I look after it. Working with it has led to a platform for several coaches, currently in development, with an expanded client area and planned AI support for plans and evaluations.
 
 ## learnings.de
 - Rollen und Rechte von Anfang an mitdenken
@@ -359,3 +359,107 @@ The pianist maintains his website himself, in three languages and easy to read o
 - Automate recurring maintenance
 - Build multilingual support into the data model
 - Write documentation for people without a technical background
+
+---
+
+# Project 5
+
+id: project-plattform-fuer-coaches
+slug: plattform-fuer-coaches
+year: 2026
+order: 2
+projectType: web-app
+status: dev
+mediaType: text
+caseStudy: von-der-einzelloesung-zur-plattform-coaching-app
+stack: Next.js, TypeScript, Supabase, Turborepo, Stripe
+technologies: Next.js, TypeScript, Turborepo, pnpm, Supabase (PostgreSQL), Row Level Security, Tailwind CSS, Zod, Stripe, Tiptap, Vitest, Playwright, Docker, Caddy
+
+## title.de
+Mandantenfähige Plattform für Coaches
+
+## title.en
+Multi-tenant platform for coaches
+
+## tagline.de
+Eine Plattform für mehrere Coaches mit getrennten Daten, Kundenbereich mit Fortschritt und geplanter KI-Unterstützung
+
+## tagline.en
+A platform for several coaches with separate data, a client area with progress tracking and planned AI support
+
+## role.de
+Konzept, Architektur, Entwicklung und Betrieb
+
+## role.en
+Concept, architecture, development and operation
+
+## teamSize.de
+Einzelprojekt
+
+## teamSize.en
+Solo project
+
+## description.de
+Aus der Anwendung, die ich für Health Coach Karsten Gerth entwickelt habe, entsteht eine Plattform, die mehrere Coaches unabhängig voneinander nutzen können. Jeder Coach bekommt einen eigenen Bereich mit eigenen Kunden, eigenen Daten und eigenem Erscheinungsbild. Seine Kunden verfolgen Pläne, Ziele und Fortschritt in einem eigenen Zugang.
+
+Als nächster Ausbauschritt ist eine KI-Unterstützung geplant, die Entwürfe für Trainings- und Ernährungspläne erstellt und Fortschritt und Rückmeldungen auswertet. Die Entscheidung bleibt beim Coach.
+
+## description.en
+The application I built for health coach Karsten Gerth is becoming a platform that several coaches can use independently of each other. Each coach gets their own space with their own clients, their own data and their own branding. Their clients follow plans, goals and progress through their own login.
+
+The next planned expansion is AI support that drafts training and nutrition plans and evaluates progress and feedback. The decision stays with the coach.
+
+## features.de
+Eigener Bereich je Coach :: Getrennte Kunden und Daten, eigenes Erscheinungsbild mit Farben, Logo und Texten.
+Kundenbereich :: Ziele, Trainings- und Ernährungspläne, Tagesziele, Wochen-Check, Tagebuch und Aufgaben.
+Fortschritt :: Kunden tragen Werte ein und protokollieren ihr Training; die Entwicklung wird in vier Bereichen über die Zeit sichtbar.
+Rollen und Rechte :: Admins sehen alles, Trainer nur die ihnen zugewiesenen Kunden; Gesundheitsdaten erst nach Einwilligung.
+Buchung und Bezahlung :: Vom Erstgespräch über das Angebot bis zur Zahlung über Stripe in einem durchgängigen Ablauf.
+KI-Unterstützung (geplant) :: Entwürfe für Trainings- und Ernährungspläne sowie Auswertungen von Fortschritt und Rückmeldungen, geprüft und freigegeben vom Coach.
+
+## features.en
+Own space for each coach :: Separate clients and data, individual branding with colours, logo and texts.
+Client area :: Goals, training and nutrition plans, daily goals, weekly check-in, diary and tasks.
+Progress :: Clients enter measurements and log their training; their development becomes visible over time in four areas.
+Roles and permissions :: Admins see everything, trainers only their assigned clients; health data only after consent.
+Booking and payment :: From the first consultation through the offer to payment via Stripe in one continuous flow.
+AI support (planned) :: Drafts of training and nutrition plans and evaluations of progress and feedback, reviewed and approved by the coach.
+
+## challenges.de
+### Getrennte Daten für jeden Coach
+Jede Tabelle trägt eine Mandanten-ID, und die Datenbank sorgt selbst dafür, dass niemand Daten eines anderen Coaches sieht. Automatisierte Tests prüfen, ob diese Regeln greifen.
+
+### Jede Änderung durch dieselbe Prüfung
+Wer ist angemeldet, mit welcher Rolle, für welchen Coach, und sind die Eingaben gültig? Diese Fragen werden an einer zentralen Stelle in fester Reihenfolge geprüft, damit sie in keiner Funktion fehlen.
+
+### KI mit klaren Grenzen
+Für die geplante KI-Unterstützung gilt: Sie schlägt vor, der Coach entscheidet. Gesundheitsdaten werden nur im Rahmen der Einwilligung und so sparsam wie möglich verwendet.
+
+## challenges.en
+### Separate data for every coach
+Every table carries a tenant ID, and the database itself ensures that no one sees another coach's data. Automated tests check that these rules hold.
+
+### Every change through the same check
+Who is logged in, with which role, for which coach, and is the input valid? These questions are checked in one central place in a fixed order, so they cannot be missing from any function.
+
+### AI with clear limits
+For the planned AI support: it suggests, the coach decides. Health data is only used within the scope of consent and as sparingly as possible.
+
+## results.de
+In Entwicklung. Das Datenbankschema steht, die wichtigsten Module laufen, auch der Kundenbereich mit Fortschritt. Als Nächstes folgen das Erscheinungsbild je Coach, eigene Domains und danach die KI-Unterstützung.
+
+## results.en
+In development. The database schema is in place and the main modules are running, including the client area with progress tracking. Next come branding per coach, custom domains and then the AI support.
+
+## learnings.de
+- Mandantenfähigkeit von Anfang an im Datenmodell verankern
+- Sicherheitsregeln in der Datenbank und zusätzlich automatisiert testen
+- Gemeinsame Pakete für Design, Fachlogik und E-Mails im Monorepo
+- KI als Unterstützung planen, nicht als Ersatz für fachliche Entscheidungen
+
+## learnings.en
+- Build multi-tenancy into the data model from the start
+- Security rules in the database, additionally tested automatically
+- Shared packages for design, business logic and emails in a monorepo
+- Plan AI as support, not as a replacement for professional decisions
+

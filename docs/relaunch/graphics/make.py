@@ -154,9 +154,9 @@ def plattform(l):
             k="Mandantenfähige Plattform für Coaches", h="Viele Coaches, getrennte Daten",
             plat=("Plattform", "gemeinsame Basis", ["Ein Code, ein Betrieb", "Server in Deutschland", "Rollen: Admin und Trainer", "Gesundheitsdaten erst nach Einwilligung"]),
             coaches=[("Coach A", "eigene Farben, Logo, Domain"), ("Coach B", "eigene Kunden und Daten"), ("Coach C", "eigenes Angebot")],
-            cli=("Kundenbereich", "für die Kunden jedes Coaches", ["Ziele, Trainings- und Ernährungspläne", "Tagesziele abhaken, Wochen-Check", "Training protokollieren, Werte eintragen", "Fortschritt in vier Bereichen"]),
+            cli=("Kundenbereich", "für die Kunden jedes Coaches", ["Ziele, Trainings- und Ernährungspläne", "Tagesziele abhaken, Wochen‑Check", "Training protokollieren, Werte eintragen", "Fortschritt in vier Bereichen"]),
             foot=["<b>Datentrennung in der Datenbank:</b> niemand sieht Daten eines anderen Coaches",
-                  "<b>Jede Änderung</b> läuft durch dieselbe Prüfung"],
+                  "<b>Nächster Schritt:</b> KI-Entwürfe für Pläne und Auswertungen, entschieden wird vom Coach"],
         ),
         "en": dict(
             k="Multi-tenant platform for coaches", h="Many coaches, separate data",
@@ -164,7 +164,7 @@ def plattform(l):
             coaches=[("Coach A", "own colours, logo, domain"), ("Coach B", "own clients and data"), ("Coach C", "own offering")],
             cli=("Client area", "for each coach's clients", ["Goals, training and nutrition plans", "Tick off daily goals, weekly check-in", "Log training, enter measurements", "Progress in four areas"]),
             foot=["<b>Data separation in the database:</b> no one sees another coach's data",
-                  "<b>Every change</b> passes through the same check"],
+                  "<b>Next step:</b> AI drafts for plans and evaluations, the coach decides"],
         ),
     }[l]
     coaches = '<div class="col">' + "".join(card(n, s) for n, s in t["coaches"]) + "</div>"

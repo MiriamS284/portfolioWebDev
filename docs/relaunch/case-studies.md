@@ -166,7 +166,7 @@ Die Anwendung entstand 2025 mit Next.js und Supabase. Verwaltungsbereich und Kun
 
 ### Betreuung und Weiterentwicklung
 
-Die Anwendung ist im Einsatz und wird von mir betreut. Aus der Arbeit damit ist die Idee entstanden, sie auch anderen Coaches anzubieten. Diese Weiterentwicklung zu einer Plattform beschreibe ich in einer eigenen Case Study.
+Die Anwendung ist im Einsatz und wird von mir betreut. Aus der Arbeit damit ist die Idee entstanden, sie auch anderen Coaches anzubieten. Auf der Plattform, die daraus entsteht, kommen ein ausgebauter Kundenbereich und eine KI-Unterstützung für Pläne und Auswertungen hinzu. Diese Weiterentwicklung beschreibe ich in einer eigenen Case Study.
 
 ### Ergebnis
 
@@ -205,7 +205,7 @@ The application was built in 2025 with Next.js and Supabase. The back office and
 
 ### Support and further development
 
-The application is in use and I look after it. Working with it led to the idea of offering it to other coaches as well. I describe this development into a platform in a separate case study.
+The application is in use and I look after it. Working with it led to the idea of offering it to other coaches as well. The platform that is emerging from it adds an expanded client area and AI support for plans and evaluations. I describe this development in a separate case study.
 
 ### Outcome
 
@@ -216,7 +216,7 @@ Clients, appointments, quotes, invoices and plans are now in one place. For new 
 # Case Study 3
 
 slug: von-der-einzelloesung-zur-plattform-coaching-app
-categories: portale-und-plattformen, wartung-und-weiterentwicklung
+categories: portale-und-plattformen, ki-und-automatisierung, wartung-und-weiterentwicklung
 
 ## title.de
 Eine mandantenfähige Plattform für Coaches und ihre Kunden
@@ -225,10 +225,10 @@ Eine mandantenfähige Plattform für Coaches und ihre Kunden
 A multi-tenant platform for coaches and their clients
 
 ## excerpt.de
-Aus der Anwendung für einen Coach entsteht eine Plattform für viele: jeder Coach mit eigenem Bereich und Erscheinungsbild, seine Kunden mit eigenem Zugang zu Plänen und Fortschritt.
+Aus der Anwendung für einen Coach entsteht eine Plattform für viele: eigener Bereich je Coach, Kundenzugang mit Plänen und Fortschritt, als Nächstes KI-Unterstützung für Pläne.
 
 ## excerpt.en
-The application for one coach is becoming a platform for many: each coach with their own space and branding, their clients with their own access to plans and progress.
+The application for one coach is becoming a platform for many: a space for each coach, client access to plans and progress, and next, AI support for plans.
 
 ## body.de
 
@@ -250,6 +250,16 @@ Deutlich ausgebaut wird der Kundenbereich. Kunden sehen dort ihre Ziele, Trainin
 
 Dazu kommen klare Rollen: Admins sehen alles, Trainer nur die Kunden, die ihnen zugewiesen sind. Gesundheitsdaten werden erst gespeichert, wenn die Einwilligung vorliegt. Bezahlt wird über Stripe.
 
+### Nächster Schritt: KI-Unterstützung für Coaches
+
+Als nächster Ausbauschritt ist eine KI-Unterstützung geplant, die Coaches bei wiederkehrender Arbeit entlastet:
+
+- Entwürfe für Trainings- und Ernährungspläne auf Grundlage der Bibliothek, der Ziele und der Anamnese eines Kunden
+- Auswertungen von Fortschritt, Check-ins und Rückmeldungen, damit der Coach schneller sieht, wo er nachsteuern sollte
+- Formulierungshilfen für Rückmeldungen an Kunden
+
+Die KI macht Vorschläge, die Entscheidung trifft der Coach. Gesundheitsdaten werden nur im Rahmen der Einwilligung verarbeitet und so sparsam wie möglich an ein Sprachmodell übergeben.
+
 ### Sicherheit
 
 Jede Änderung an Daten muss dieselben Fragen beantworten: Wer ist angemeldet, mit welcher Rolle, für welchen Coach, mit welchem Recht? Und sind die Eingaben gültig? Diese Prüfungen laufen an einer zentralen Stelle in fester Reihenfolge ab, damit sie in keiner Funktion fehlen können. Zusätzlich sorgt die Datenbank selbst dafür, dass niemand Daten eines anderen Coaches sieht. 64 automatisierte Tests prüfen, ob diese Regeln greifen.
@@ -262,7 +272,7 @@ Die Plattform ist durchgängig in TypeScript geschrieben und als Monorepo mit Tu
 
 ### Stand
 
-Das Datenbankschema für alle Bereiche ist fertig, die wichtigsten Module laufen, auch der neue Kundenbereich. Als Nächstes folgen das eigene Erscheinungsbild je Coach und die Zuordnung über die eigene Domain. Die Erfahrungen aus der ersten Version fließen in jede Entscheidung ein: Ohne sie wüsste ich nicht, was Coaches im Alltag wirklich brauchen.
+Das Datenbankschema für alle Bereiche ist fertig, die wichtigsten Module laufen, auch der neue Kundenbereich. Als Nächstes folgen das eigene Erscheinungsbild je Coach, die Zuordnung über die eigene Domain und danach die KI-Unterstützung. Die Erfahrungen aus der ersten Version fließen in jede Entscheidung ein: Ohne sie wüsste ich nicht, was Coaches im Alltag wirklich brauchen.
 
 ## body.en
 
@@ -284,6 +294,16 @@ The client area is being expanded considerably. Clients see their goals, trainin
 
 On top of that come clear roles: admins see everything, trainers only the clients assigned to them. Health data is only stored once consent has been given. Payments are handled via Stripe.
 
+### Next step: AI support for coaches
+
+The next planned expansion is AI support that relieves coaches of recurring work:
+
+- Drafts of training and nutrition plans based on the library and a client's goals and health history
+- Evaluations of progress, check-ins and feedback, so the coach can see more quickly where to adjust
+- Help with wording feedback to clients
+
+The AI makes suggestions; the coach makes the decisions. Health data is only processed within the scope of consent and passed to a language model as sparingly as possible.
+
 ### Security
 
 Every change to data has to answer the same questions: who is logged in, with which role, for which coach, with which permission? And is the input valid? These checks run in one central place in a fixed order, so they cannot be missing from any function. In addition, the database itself ensures that nobody sees another coach's data. 64 automated tests check that these rules hold.
@@ -296,7 +316,7 @@ The platform is written entirely in TypeScript and set up as a monorepo with Tur
 
 ### Status
 
-The database schema for all areas is complete, and the most important modules are running, including the new client area. Next come individual branding per coach and assignment via each coach's own domain. The experience from the first version informs every decision: without it, I wouldn't know what coaches really need in their daily work.
+The database schema for all areas is complete, and the most important modules are running, including the new client area. Next come individual branding per coach, assignment via each coach's own domain and then the AI support. The experience from the first version informs every decision: without it, I wouldn't know what coaches really need in their daily work.
 
 ---
 
