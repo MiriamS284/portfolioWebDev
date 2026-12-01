@@ -21,13 +21,18 @@
     "close": "Close",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
+    "home": "Home",
+    "homeSub": "An overview of what I offer",
     "about": "Profile",
+    "aboutSub": "My path and how I work",
+    "services": "Services",
+    "servicesSub": "What I build for you",
     "projects": "References",
     "projectsSub": "Client projects and own products",
     "garden": "Digital Garden",
     "gardenSub": "Articles and notes",
-    "blog": "Case - Studies & Tutorials",
-    "blogSub": "Articles & Tutorials",
+    "blog": "Case Studies",
+    "blogSub": "How problems became solutions",
     "snippets": "Code Snippets",
     "snippetsSub": "Reusable code examples",
     "contact": "Contact",
@@ -50,18 +55,6 @@
       "HostedInGermany",
       "Privacy"
     ]
-  },
-  "whoIAm": {
-    "eyebrow": "Full-Stack Developer",
-    "headline": "I build",
-    "headlineAccent": "B2B web applications and SaaS platforms",
-    "description": "Project-focused, from first meeting to live system. I understand how to capture requirements and implement them technically."
-  },
-  "cta": {
-    "title": "Let's work together",
-    "description": "Have a project in mind? Need help with development? Or just want to talk about tech and code?",
-    "contact": "Get in touch",
-    "viewProjects": "View projects"
   },
   "breadcrumb": {
     "projects": "Projects",
@@ -159,7 +152,8 @@
     "gallery": "Gallery",
     "close": "Close",
     "prev": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "caseStudyLink": "Read the full case study"
   },
   "caseStudies": {
     "title": "Case Studies",

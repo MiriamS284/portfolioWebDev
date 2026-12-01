@@ -5,7 +5,6 @@ import { PortableText } from "next-sanity";
 import { useLocale, useTranslations } from "next-intl";
 import { portableTextComponents, imagePresets } from "@/lib/sanity";
 import { formatDate } from "@/lib/utils/formatDate";
-import MenuDock from "@/app/_components/layout/MenuDock";
 import Footer from "@/app/_components/layout/Footer";
 import Breadcrumb from "@/app/_components/shared/Breadcrumb";
 import CategoryBadge from "@/app/_components/shared/CategoryBadge";
@@ -23,14 +22,13 @@ export default function CaseStudyPageClient({ post }) {
 
   return (
     <>
-      <MenuDock />
 
       <article
         className="min-h-screen"
         style={{ background: "var(--bg)", color: "var(--ink)" }}
       >
         <section className="py-16 md:py-24">
-          <div className="mx-auto max-w-5xl px-6">
+          <div className="mx-auto max-w-5xl px-6 lg:pl-56 min-[1460px]:pl-6">
             <Breadcrumb section="case-studies" title={title} />
 
             {post.categories?.length > 0 && (
@@ -90,7 +88,7 @@ export default function CaseStudyPageClient({ post }) {
 
         {post.mainImage?.asset && (
           <section className="pb-16">
-            <div className="mx-auto max-w-5xl px-6">
+            <div className="mx-auto max-w-5xl px-6 lg:pl-56 min-[1460px]:pl-6">
               <div className="relative aspect-video rounded-2xl overflow-hidden">
                 <Image
                   src={imagePresets.hero(post.mainImage).url()}
@@ -105,7 +103,7 @@ export default function CaseStudyPageClient({ post }) {
         )}
 
         <section className="pb-24">
-          <div className="mx-auto max-w-5xl px-6">
+          <div className="mx-auto max-w-5xl px-6 lg:pl-56 min-[1460px]:pl-6">
             <div
               className="prose prose-lg max-w-none"
               style={{

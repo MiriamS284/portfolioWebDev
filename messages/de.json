@@ -21,13 +21,18 @@
     "close": "Schließen",
     "openMenu": "Menü öffnen",
     "closeMenu": "Menü schließen",
+    "home": "Home",
+    "homeSub": "Überblick über mein Angebot",
     "about": "Profil",
+    "aboutSub": "Mein Weg und meine Arbeitsweise",
+    "services": "Leistungen",
+    "servicesSub": "Was ich für Sie entwickle",
     "projects": "Referenzen",
     "projectsSub": "Kundenprojekte und eigene Produkte",
     "garden": "Digital Garden",
     "gardenSub": "Fachbeiträge und Notizen",
-    "blog": "Case - Studies & Tutorials",
-    "blogSub": "Artikel & Tutorials",
+    "blog": "Case Studies",
+    "blogSub": "Wie aus Problemen Lösungen wurden",
     "snippets": "Code Snippets",
     "snippetsSub": "Wiederverwendbare Code-Beispiele",
     "contact": "Kontakt",
@@ -50,18 +55,6 @@
       "HostingInDeutschland",
       "Datenschutz"
     ]
-  },
-  "whoIAm": {
-    "eyebrow": "Full-Stack Entwicklerin",
-    "headline": "Ich baue",
-    "headlineAccent": "B2B-Webanwendungen und SaaS-Plattformen",
-    "description": "Projektbezogen, vom ersten Meeting bis zum Live-System. Ich verstehe Anforderungen zu erfassen und technisch umzusetzen."
-  },
-  "cta": {
-    "title": "Lass uns zusammenarbeiten",
-    "description": "Du hast ein Projekt im Kopf? Brauchst Unterstützung bei der Entwicklung? Oder möchtest einfach über Tech und Code sprechen?",
-    "contact": "Kontakt aufnehmen",
-    "viewProjects": "Projekte ansehen"
   },
   "breadcrumb": {
     "projects": "Projekte",
@@ -159,7 +152,8 @@
     "gallery": "Galerie",
     "close": "Schließen",
     "prev": "Zurück",
-    "next": "Weiter"
+    "next": "Weiter",
+    "caseStudyLink": "Zur ausführlichen Case Study"
   },
   "caseStudies": {
     "title": "Case Studies",

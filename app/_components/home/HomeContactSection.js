@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import ContactForm from "@/app/_components/contact/ContactForm";
+import LazyContactForm from "@/app/_components/contact/LazyContactForm";
 
 export default function HomeContactSection() {
   const t = useTranslations("home");
@@ -18,7 +18,7 @@ export default function HomeContactSection() {
         </div>
 
         {/* Form */}
-        <ContactForm />
+        <LazyContactForm />
       </div>
     </section>
   );

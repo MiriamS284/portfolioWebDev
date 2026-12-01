@@ -3,6 +3,30 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
+function FilterButton({ isActive, onClick, children, count }) {
+  return (
+    <button
+      onClick={onClick}
+      className="w-full flex items-center justify-between px-3 py-2 rounded-lg transition-all text-left text-sm"
+      style={{
+        background: isActive ? "var(--surface)" : "transparent",
+        color: isActive ? "var(--accent)" : "var(--muted)",
+        border: isActive ? "1px solid var(--border)" : "1px solid transparent",
+      }}
+    >
+      <span>{children}</span>
+      {count !== undefined && (
+        <span
+          className="text-xs font-mono"
+          style={{ opacity: 0.6 }}
+        >
+          {count}
+        </span>
+      )}
+    </button>
+  );
+}
+
 export default function SnippetSidebar({
   snippets,
   activeCategory,
@@ -51,28 +75,6 @@ export default function SnippetSidebar({
     setActiveLanguage("all");
     setActiveDifficulty("all");
   };
-
-  const FilterButton = ({ isActive, onClick, children, count }) => (
-    <button
-      onClick={onClick}
-      className="w-full flex items-center justify-between px-3 py-2 rounded-lg transition-all text-left text-sm"
-      style={{
-        background: isActive ? "var(--surface)" : "transparent",
-        color: isActive ? "var(--accent)" : "var(--muted)",
-        border: isActive ? "1px solid var(--border)" : "1px solid transparent",
-      }}
-    >
-      <span>{children}</span>
-      {count !== undefined && (
-        <span
-          className="text-xs font-mono"
-          style={{ opacity: 0.6 }}
-        >
-          {count}
-        </span>
-      )}
-    </button>
-  );
 
   const sidebarContent = (
     <>

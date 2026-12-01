@@ -10,7 +10,8 @@
  */
 
 import { createClient } from "@sanity/client";
-import { randomUUID } from "crypto";
+import { generateKey, markdownToPortableText, uploadImages, imagePaths } from "./lib/markdown-to-portable-text.mjs";
+import { existsSync } from "fs";
 import { readFileSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
@@ -115,117 +116,8 @@ function parseCaseStudies(markdown) {
     });
 }
 
-const caseStudies = parseCaseStudies(
-  readFileSync(join(__dirname, "..", "docs", "relaunch", "case-studies.md"), "utf8")
-);
-
-// ─── Markdown to Portable Text ───────────────────────────────────────────────
-
-function generateKey() {
-  return randomUUID().replace(/-/g, "").slice(0, 12);
-}
-
-function markdownToPortableText(markdown) {
-  const blocks = [];
-  const lines = markdown.split("\n");
-  let i = 0;
-
-  while (i < lines.length) {
-    const line = lines[i];
-
-    if (line.trim() === "") {
-      i++;
-      continue;
-    }
-
-    // H2 heading (### in source becomes H2 in Sanity)
-    if (line.startsWith("### ")) {
-      blocks.push({
-        _type: "block",
-        _key: generateKey(),
-        style: "h2",
-        markDefs: [],
-        children: [{ _type: "span", _key: generateKey(), text: line.slice(4).trim(), marks: [] }],
-      });
-      i++;
-      continue;
-    }
-
-    // Code block
-    if (line.startsWith("```")) {
-      const language = line.slice(3).trim() || "text";
-      const codeLines = [];
-      i++;
-      while (i < lines.length && !lines[i].startsWith("```")) {
-        codeLines.push(lines[i]);
-        i++;
-      }
-      blocks.push({ _type: "code", _key: generateKey(), language, code: codeLines.join("\n") });
-      i++;
-      continue;
-    }
-
-    // Bullet list
-    if (line.startsWith("- ")) {
-      while (i < lines.length && lines[i].startsWith("- ")) {
-        blocks.push({
-          _type: "block",
-          _key: generateKey(),
-          style: "normal",
-          listItem: "bullet",
-          level: 1,
-          markDefs: [],
-          children: [{ _type: "span", _key: generateKey(), text: lines[i].slice(2).trim(), marks: [] }],
-        });
-        i++;
-      }
-      continue;
-    }
-
-    // Numbered list
-    if (/^\d+\.\s/.test(line)) {
-      while (i < lines.length && /^\d+\.\s/.test(lines[i])) {
-        blocks.push({
-          _type: "block",
-          _key: generateKey(),
-          style: "normal",
-          listItem: "number",
-          level: 1,
-          markDefs: [],
-          children: [{ _type: "span", _key: generateKey(), text: lines[i].replace(/^\d+\.\s/, "").trim(), marks: [] }],
-        });
-        i++;
-      }
-      continue;
-    }
-
-    // Regular paragraph
-    const paragraphLines = [];
-    while (
-      i < lines.length &&
-      lines[i].trim() !== "" &&
-      !lines[i].startsWith("### ") &&
-      !lines[i].startsWith("```") &&
-      !lines[i].startsWith("- ") &&
-      !/^\d+\.\s/.test(lines[i])
-    ) {
-      paragraphLines.push(lines[i]);
-      i++;
-    }
-
-    if (paragraphLines.length > 0) {
-      blocks.push({
-        _type: "block",
-        _key: generateKey(),
-        style: "normal",
-        markDefs: [],
-        children: [{ _type: "span", _key: generateKey(), text: paragraphLines.join(" "), marks: [] }],
-      });
-    }
-  }
-
-  return blocks;
-}
+const DOCS_DIR = join(__dirname, "..", "docs", "relaunch");
+const caseStudies = parseCaseStudies(readFileSync(join(DOCS_DIR, "case-studies.md"), "utf8"));
 
 // ─── Build Sanity Documents ──────────────────────────────────────────────────
 
@@ -280,6 +172,10 @@ async function main() {
     console.log(`Title: ${doc.title.de}`);
         console.log(`Body DE: ${doc.body.de.length} blocks`);
     console.log(`Body EN: ${doc.body.en.length} blocks`);
+    const images = [...imagePaths(doc.body.de), ...imagePaths(doc.body.en)];
+    for (const img of images)
+      if (!existsSync(join(DOCS_DIR, img))) throw new Error(`${doc.slug.current}: image not found: ${img}`);
+    if (images.length) console.log(`Bilder: ${images.join(", ")}`);
     console.log(`Leistungsbereiche: ${doc.categories.map((c) => c._ref.replace("category-leistung-", "")).join(", ")}`);
   }
 
@@ -294,6 +190,13 @@ async function main() {
 
   const transaction = client.transaction();
   for (const cat of buildCategoryDocuments()) transaction.createIfNotExists(cat);
+  const uploaded = new Map();
+  for (const doc of documents) {
+    await uploadImages(client, doc.body.de, DOCS_DIR, uploaded);
+    await uploadImages(client, doc.body.en, DOCS_DIR, uploaded);
+  }
+  if (uploaded.size) console.log(`🖼  ${uploaded.size} Bilder hochgeladen\n`);
+
   for (const doc of documents) {
     transaction.createOrReplace(doc);
   }
