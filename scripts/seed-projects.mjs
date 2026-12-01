@@ -85,6 +85,11 @@ function parseProjects(markdown) {
         for (const l of LANGS)
           if (!fields[f]?.[l]) throw new Error(`${meta.slug}: missing ${f}.${l}`);
       if (list(meta.stack).length > 5) throw new Error(`${meta.slug}: stack has more than 5 entries`);
+      // Grenzen aus dem Sanity-Schema (project.js), damit das Studio keine Fehler zeigt
+      for (const l of LANGS) {
+        if (fields.tagline[l].length > 80)
+          throw new Error(`${meta.slug}: tagline.${l} longer than 80 characters (${fields.tagline[l].length})`);
+      }
       return { meta, fields };
     });
 }
