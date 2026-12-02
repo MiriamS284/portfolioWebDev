@@ -300,6 +300,7 @@ screenshots/kinderschutz/angebote-eltern-mobile.png :: Page “For parents & fam
 
 id: project-webpraesenz-konzertpianist
 slug: webpraesenz-konzertpianist
+logo: screenshots/pianist/logo.png
 live: https://musician-web-app.vercel.app/de
 year: 2026
 order: 3
