@@ -42,8 +42,8 @@ order: 1
 projectType: client-work
 caseStudy: kundenportal-und-verwaltung-health-coach
 clear: problem, solution, images, coverImage
-stack: Next.js, React, Supabase, Resend
-technologies: Next.js, React, Supabase (PostgreSQL), Tailwind CSS, Headless UI, React Hook Form, Zod, Jose (JWT), Argon2, React PDF, html2pdf.js, Quill, Recharts, React Big Calendar, SWR, Resend
+stack: Next.js, React, Supabase, JWT, GitHub Actions
+technologies: Next.js App Router, Role-Based Access Control (Admin / Client Portal), Middleware Auth Guard, Next.js, React, Tailwind CSS, Headless UI, React Hook Form, SWR, Recharts, React Big Calendar, Quill (Rich Text), React PDF (Invoices), html2pdf.js, Framer Motion, Route Handlers (REST API), Jose (JWT), Argon2 (Password Hashing), Resend (Transactional Email), Supabase (PostgreSQL), DOMPurify (XSS Sanitizing), Security Headers (HSTS), GitHub Actions (CI/CD), SSH Deploy, PM2, Linux VPS, Zod, ESLint
 
 ## title.de
 Kundenportal und Verwaltung für einen Health Coach
@@ -130,11 +130,11 @@ The application is in use and I look after it. Working with it has led to a plat
 id: ad4febd2-2a41-4f05-a82c-5719bba09be3
 slug: linkedgen
 year: 2024
-order: 4
+order: 6
 projectType: client-work
 caseStudy: linkedin-beitraege-im-eigenen-stil
 stack: React, Node.js, Express, MongoDB, OpenAI API
-technologies: React (Vite), React Query, styled-components, Node.js, Express, MongoDB, Mongoose, JWT, bcrypt, Helmet, OpenAI API
+technologies: REST API Architecture (React SPA + Express), React, Vite, React Router, TanStack Query, Axios, styled-components, Node.js, Express, OpenAI API, JWT (jsonwebtoken), bcrypt, Helmet, CORS, MongoDB, Mongoose, ESLint
 
 ## title.de
 LinkedGen
@@ -211,8 +211,8 @@ projectType: client-work
 status: dev
 mediaType: text
 caseStudy: fachportal-netzwerk-kinderschutz-fruehe-hilfen
-stack: Next.js, TypeScript, Supabase, Playwright
-technologies: Next.js, TypeScript, Tailwind CSS, next-intl, Leaflet, Tiptap, React Hook Form, Jose (JWT), bcrypt, Supabase (PostgreSQL), Row Level Security, Vercel, Zod, Playwright, axe-core
+stack: Next.js, TypeScript, Supabase, Row Level Security, Playwright
+technologies: Server Components & Server Actions, Role-Based Access Control (Editorial Team), Internationalized Routing (next-intl), Next.js, Tailwind CSS, Radix UI, Framer Motion, Leaflet (MarkerCluster), Tiptap (Rich Text), React Hook Form, next-themes, Jose (JWT), bcrypt, Supabase (PostgreSQL), Supabase Auth, Row Level Security, Versioned SQL Migrations, Vercel, TypeScript (strict mode), Playwright, axe-core (Accessibility Tests), eslint-plugin-jsx-a11y, Prettier, Zod
 
 ## title.de
 Fachportal Netzwerk Kinderschutz & Frühe Hilfen
@@ -308,8 +308,8 @@ projectType: client-work
 status: prod
 mediaType: text
 caseStudy: von-wordpress-zur-dreisprachigen-plattform-konzertpianist
-stack: Next.js, TypeScript, Sanity, next-intl
-technologies: Next.js, TypeScript, Tailwind CSS, Sanity (Headless CMS), next-intl, jsPDF, React Hook Form, Zod, Resend
+stack: Next.js, TypeScript, Sanity, next-intl, Vercel
+technologies: Headless CMS Architecture (embedded Sanity Studio), Internationalized Routing (DE / EN / RU), Server Components, Next.js, Tailwind CSS, next-intl, React Hook Form, jsPDF (Repertoire PDF), Route Handlers (Contact API), Resend (Transactional Email), Sanity Content Lake, GROQ, Content Migration Scripts, Vercel, TypeScript (strict mode), Zod, ESLint
 
 ## title.de
 Webpräsenz für einen Konzertpianisten
@@ -410,8 +410,8 @@ projectType: web-app
 status: dev
 mediaType: text
 caseStudy: von-der-einzelloesung-zur-plattform-coaching-app
-stack: Next.js, TypeScript, Supabase, Turborepo, Stripe
-technologies: Next.js, TypeScript, Turborepo, pnpm, Supabase (PostgreSQL), Row Level Security, Tailwind CSS, Zod, Stripe, Tiptap, Vitest, Playwright, Docker, Caddy
+stack: Next.js, TypeScript, Supabase, Turborepo, Docker
+technologies: Multi-Tenant Architecture, Monorepo (Turborepo / pnpm Workspaces), Data Access Layer, Feature Modules (actions / queries / ui), Server Components & Server Actions, Next.js (Website + App), Tailwind CSS, Tiptap (Rich Text), Shared UI Package, Stripe, Resend (Transactional Email), Supabase (PostgreSQL), Row Level Security, Composite Foreign Keys (tenant_id), Versioned SQL Migrations, Generated Database Types, sanitize-html, Docker, Caddy, GitHub Actions (CI/CD), GitHub Container Registry, Cron Jobs, TypeScript (strict mode), Vitest, Testing Library, Playwright (E2E), SQL Security Tests (RLS / Tenant Isolation), Biome, Zod
 
 ## title.de
 Mandantenfähige Plattform für Coaches
@@ -500,4 +500,169 @@ In development. The database schema is in place and the main modules are running
 - Security rules in the database, additionally tested automatically
 - Shared packages for design, business logic and emails in a monorepo
 - Plan AI as support, not as a replacement for professional decisions
+
+---
+
+# Project 6
+
+id: project-redaktionssystem-konzertpianist
+slug: redaktionssystem-konzertpianist
+logo: screenshots/pianist/logo.png
+year: 2026
+order: 4
+projectType: client-work
+status: prod
+mediaType: text
+caseStudy: von-wordpress-zur-dreisprachigen-plattform-konzertpianist
+stack: Sanity, Next.js, TypeScript, GROQ, Vercel
+technologies: Headless CMS Architecture (embedded Sanity Studio), Custom Desk Structure, Custom Document Actions, Singleton Documents, Next.js, React, Sanity Studio, Field Groups, Route Handlers (PDF API), jsPDF (server-side PDF), Sanity Content Lake, GROQ, Localized Fields (DE / EN / RU), Content Migration Scripts (tsx), Vercel, TypeScript (strict mode), Schema Validation, ESLint
+
+## title.de
+Redaktionssystem für einen Konzertpianisten
+
+## title.en
+Editing system for a concert pianist
+
+## tagline.de
+Eigenes Redaktionssystem für Konzerte, Repertoire und Presse in drei Sprachen
+
+## tagline.en
+Custom editing system for concerts, repertoire and press in three languages
+
+## role.de
+Datenmodell, Studio-Entwicklung, Datenübernahme und Handbuch
+
+## role.en
+Data model, studio development, data migration and handbook
+
+## teamSize.de
+Einzelprojekt
+
+## teamSize.en
+Solo project
+
+## description.de
+Hinter der Website des Pianisten steht ein Redaktionssystem, das ich mit Sanity gebaut und direkt in die Website eingebunden habe. Dort pflegt er Konzerte, Repertoire, Aufnahmen, Pressestimmen, Empfehlungen, Biografie, Kontakt und Einstellungen selbst. Die Navigation ist deutsch beschriftet und nach seinem Alltag geordnet, die Inhalte pflegt er auf Deutsch, Englisch und Russisch.
+
+## description.en
+Behind the pianist's website is an editing system that I built with Sanity and embedded directly into the site. There he maintains concerts, repertoire, recordings, reviews, endorsements, biography, contact and settings himself. The navigation is labelled in German and ordered around his daily routine, and he maintains the content in German, English and Russian.
+
+## features.de
+Navigation nach seinem Alltag :: Eigene Studio-Struktur mit deutschen Bezeichnungen; Pressestimmen und Empfehlungen getrennt, Biografie, Kontakt und Einstellungen als feste Seiten.
+Veröffentlichen mit Folgeschritt :: Eine eigene Veröffentlichen-Aktion übernimmt die Werke eines Konzerts ins Repertoire.
+Felder in drei Sprachen :: Titel, Spielorte und Werke werden auf Deutsch, Englisch und Russisch gepflegt.
+Eingaben mit Prüfung :: Felder sind in Gruppen geordnet, Pflichtangaben werden mit verständlichen Hinweisen geprüft.
+Repertoire-PDF auf Abruf :: Eine Schnittstelle erzeugt das Repertoire je Sprache als aktuelles PDF.
+
+## features.en
+Navigation around his routine :: Custom studio structure with German labels; reviews and endorsements kept apart, biography, contact and settings as fixed pages.
+Publishing with a follow-up step :: A custom publish action adds the works of a concert to the repertoire.
+Fields in three languages :: Titles, venues and works are maintained in German, English and Russian.
+Checked input :: Fields are arranged in groups, required details are checked with clear hints.
+Repertoire PDF on demand :: An endpoint generates the repertoire as a current PDF in each language.
+
+## challenges.de
+### Ein Studio für jemanden ohne Technikhintergrund
+Von Haus aus zeigt Sanity alle Inhaltstypen in einer langen Liste. Ich habe die Navigation so umgebaut, dass oben steht, was oft gepflegt wird, und zusammensteht, was zusammengehört.
+
+### Doppelte Erfassung vermeiden
+Werke aus einem Konzert sollten nicht noch einmal im Repertoire eingetragen werden müssen. Die erweiterte Veröffentlichen-Aktion legt fehlende Einträge selbst an.
+
+## challenges.en
+### A studio for someone without a technical background
+Out of the box, Sanity lists all content types in one long list. I rebuilt the navigation so that frequently updated content is at the top and related content sits together.
+
+### Avoiding duplicate entry
+Works from a concert should not have to be entered again in the repertoire. The extended publish action creates missing entries itself.
+
+## results.de
+Der Pianist pflegt seine Website selbst. Was er veröffentlicht, erscheint in allen drei Sprachen auf der Website. Ein Handbuch mit Schritt-für-Schritt-Anleitungen und Glossar begleitet ihn dabei.
+
+## results.en
+The pianist maintains his website himself. Whatever he publishes appears on the website in all three languages. A handbook with step-by-step guides and a glossary supports him.
+
+## learnings.de
+- Die Studio-Struktur ist so wichtig wie das Datenmodell
+- Automatik dort einbauen, wo sonst doppelt gepflegt wird
+- Hinweise in der Sprache der Person schreiben, die sie liest
+- Ein Handbuch gehört zur Übergabe
+
+## learnings.en
+- The studio structure matters as much as the data model
+- Add automation wherever content would otherwise be entered twice
+- Write hints in the language of the person reading them
+- A handbook is part of the handover
+
+---
+
+# Project 7
+
+id: project-website-unterrichtsportal-sopranistin
+slug: website-unterrichtsportal-sopranistin
+year: 2026
+order: 5
+projectType: client-work
+status: dev
+mediaType: text
+caseStudy: website-und-unterrichtsportal-sopranistin
+
+## title.de
+Website und Unterrichtsportal für eine Sopranistin
+
+## title.en
+Website and teaching portal for a soprano
+
+## tagline.de
+Website mit eigenem Redaktionssystem und Portal für den Gesangsunterricht
+
+## tagline.en
+Website with its own editing system and a portal for singing lessons
+
+## role.de
+Konzept, Entwicklung und Betreuung
+
+## role.en
+Concept, development and support
+
+## teamSize.de
+Einzelprojekt
+
+## teamSize.en
+Solo project
+
+## description.de
+Eine Sopranistin steht auf der Bühne und unterrichtet Gesang. Für beides entsteht eine Anwendung: nach außen eine moderne Website, die sie selbst pflegt, nach innen ein Portal für ihren Unterricht, in dem Unterlagen, Terminbuchung und Abrechnung zusammenlaufen. Das Projekt ist in Umsetzung.
+
+## description.en
+A soprano performs on stage and teaches singing. One application is being built for both: outwardly a modern website that she maintains herself, inwardly a portal for her teaching where materials, lesson booking and invoicing come together. The project is in progress.
+
+## features.de
+Eigenes Redaktionssystem :: Die Website pflegt sie selbst, zugeschnitten auf das, was sie regelmäßig ändert.
+Zugang für jede Schülerin und jeden Schüler :: Ein persönlicher Bereich im Unterrichtsportal.
+Unterlagen und Materialien :: Sie stellt Material für den Unterricht an einem Ort bereit.
+Buchung von Unterrichtsstunden :: Schülerinnen und Schüler buchen ihre Stunden im Portal.
+Rechnungen aus gebuchten Stunden :: Rechnungen entstehen direkt aus den gebuchten Stunden.
+Verwaltung der Schülerinnen und Schüler :: Kontakte, Stunden und Rechnungen im Überblick.
+
+## features.en
+Custom editing system :: She maintains the website herself, tailored to what she changes regularly.
+Access for every student :: A personal area in the teaching portal.
+Documents and materials :: She provides lesson materials in one place.
+Lesson booking :: Students book their lessons in the portal.
+Invoices from booked lessons :: Invoices are created directly from booked lessons.
+Student management :: Contacts, lessons and invoices at a glance.
+
+## challenges.de
+### Zwei Rollen in einer Anwendung
+Als Künstlerin braucht sie einen überzeugenden Auftritt, als Lehrerin eine verlässliche Organisation. Website und Portal teilen sich deshalb Daten, bleiben aber für die jeweiligen Nutzer getrennt.
+
+## challenges.en
+### Two roles in one application
+As an artist she needs a convincing presence, as a teacher reliable organisation. The website and portal therefore share data but stay separate for their respective users.
+
+## results.de
+Das Projekt ist in Umsetzung. Die Ergebnisse ergänze ich, sobald die ersten Bereiche im Einsatz sind.
+
+## results.en
+The project is in progress. I will add the results as soon as the first parts are in use.
 

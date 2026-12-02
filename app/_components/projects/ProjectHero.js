@@ -128,10 +128,11 @@ function TechArchitecture({ technologies }) {
 
   // Einheitliche Gruppen für alle Referenzen; die erste passende Regel gewinnt
   const RULES = [
-    ["quality", ["playwright", "vitest", "jest", "axe", "zod", "biome", "eslint", "testing library"]],
-    ["data", ["supabase", "postgres", "mongo", "mongoose", "sanity", "prisma", "row level security", "redis", "mysql", "sqlite"]],
-    ["devops", ["docker", "caddy", "nginx", "linux", "vercel", "turborepo", "pnpm", "kubernetes", "github actions", "hetzner", "strato", "server"]],
-    ["server", ["node", "express", "jwt", "jose", "openai", "claude", "anthropic", "stripe", "resend", "argon2", "bcrypt", "helmet", "api", "server actions", "graphql"]],
+    ["architecture", ["architecture", "monorepo", "server components", "app router", "data access layer", "feature modules", "role-based", "middleware", "routing", "multi-tenant", "desk structure", "document actions", "singleton"]],
+    ["quality", ["playwright", "vitest", "jest", "axe", "zod", "biome", "eslint", "testing library", "prettier", "strict mode", "tests", "validation"]],
+    ["data", ["supabase", "postgres", "mongo", "sanity", "groq", "prisma", "row level security", "foreign key", "migration", "database", "dompurify", "sanitize", "security headers", "localized", "redis", "mysql", "sqlite"]],
+    ["devops", ["docker", "caddy", "nginx", "linux", "vercel", "kubernetes", "github actions", "container registry", "cron", "pm2", "ssh", "hetzner"]],
+    ["server", ["node", "express", "jwt", "jose", "openai", "claude", "anthropic", "stripe", "resend", "argon2", "bcrypt", "helmet", "cors", "api", "server actions", "route handlers", "server-side", "graphql"]],
   ];
   const categorize = (tech) => {
     const lower = tech.toLowerCase();
@@ -140,6 +141,7 @@ function TechArchitecture({ technologies }) {
   };
 
   const categories = {
+    architecture: { label: t("architecture"), items: [] },
     client: { label: t("client"), items: [] },
     server: { label: t("server"), items: [] },
     data: { label: t("data"), items: [] },
