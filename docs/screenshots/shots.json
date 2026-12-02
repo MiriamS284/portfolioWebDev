@@ -45,7 +45,8 @@
       "url": "https://musician-web-app.vercel.app/de",
       "viewports": [
         "desktop"
-      ]
+      ],
+      "delay": 4000
     },
     {
       "project": "pianist",

@@ -284,6 +284,16 @@ One shared place instead of several portals. The editorial team maintains conten
 - Test accessibility automatically
 - Keep editorial workflows as simple as possible
 
+## gallery.de
+screenshots/kinderschutz/startseite-desktop.png :: Startseite des Netzwerks Kinderschutz und Frühe Hilfen Altenburger Land :: Die Startseite stellt das Netzwerk und seine Grundsätze vor
+screenshots/kinderschutz/familiennavi-desktop.png :: Familien-Navi mit Themenfiltern, Liste der Anlaufstellen und Karte des Landkreises :: Im Familien-Navi finden Eltern Anlaufstellen in ihrer Nähe, nach Themen gefiltert
+screenshots/kinderschutz/angebote-eltern-mobile.png :: Seite „Für Eltern & Familien“ in der Handy-Ansicht :: Alle Seiten sind fürs Handy ausgelegt, hier die Angebote für Eltern
+
+## gallery.en
+screenshots/kinderschutz/startseite-desktop.png :: Home page of the Child Protection & Early Support Network Altenburger Land :: The home page introduces the network and its principles
+screenshots/kinderschutz/familiennavi-desktop.png :: Family navigator with topic filters, list of contact points and a map of the district :: In the family navigator, parents find contact points near them, filtered by topic
+screenshots/kinderschutz/angebote-eltern-mobile.png :: Page “For parents & families” on a phone :: Every page is designed for phones, here the services for parents
+
 ---
 
 # Project 4
@@ -375,6 +385,16 @@ The pianist maintains his entire website himself, in three languages and easy to
 - Automate recurring maintenance
 - Build multilingual support into the data model
 - Write documentation for people without a technical background
+
+## gallery.de
+screenshots/pianist/startseite-desktop.png :: Startseite der Website von Konzertpianist Alexander Stepanov :: Die Startseite: zurückhaltend gestaltet, damit die Musik im Vordergrund steht
+screenshots/pianist/repertoire-desktop.png :: Repertoire mit Reitern für Soloklavier, Konzert und Kammermusik, geordnet nach Epochen und Komponisten :: Sein Repertoire pflegt der Pianist selbst, geordnet nach Epochen und Komponisten
+screenshots/pianist/konzerte-ru-mobile.png :: Konzerttermine auf Russisch in der Handy-Ansicht :: Jede Seite gibt es auf Deutsch, Englisch und Russisch, hier die Konzerttermine
+
+## gallery.en
+screenshots/pianist/startseite-desktop.png :: Home page of concert pianist Alexander Stepanov’s website :: The home page: restrained design that keeps the focus on the music
+screenshots/pianist/repertoire-desktop.png :: Repertoire with tabs for solo piano, concerto and chamber music, ordered by period and composer :: The pianist maintains his repertoire himself, ordered by period and composer
+screenshots/pianist/konzerte-ru-mobile.png :: Concert dates in Russian on a phone :: Every page exists in German, English and Russian, here the concert dates
 
 ---
 
