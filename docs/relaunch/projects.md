@@ -411,7 +411,7 @@ status: dev
 mediaType: text
 caseStudy: von-der-einzelloesung-zur-plattform-coaching-app
 stack: Next.js, TypeScript, Supabase, Turborepo, Docker
-technologies: Multi-Tenant Architecture, Monorepo (Turborepo / pnpm Workspaces), Data Access Layer, Feature Modules (actions / queries / ui), Server Components & Server Actions, Next.js (Website + App), Tailwind CSS, Tiptap (Rich Text), Shared UI Package, Stripe, Resend (Transactional Email), Supabase (PostgreSQL), Row Level Security, Composite Foreign Keys (tenant_id), Versioned SQL Migrations, Generated Database Types, sanitize-html, Docker, Caddy, GitHub Actions (CI/CD), GitHub Container Registry, Cron Jobs, TypeScript (strict mode), Vitest, Testing Library, Playwright (E2E), SQL Security Tests (RLS / Tenant Isolation), Biome, Zod
+technologies: Multi-Tenant Architecture, Monorepo (Turborepo / pnpm Workspaces), Data Access Layer, Feature Modules (actions / queries / ui), Server Components & Server Actions, Next.js (Website + App), Tailwind CSS, Tiptap (Rich Text), Shared UI Package, Stripe, Resend (Transactional Email), Supabase (PostgreSQL), Row Level Security, Composite Foreign Keys (tenant_id), Versioned SQL Migrations, Generated Database Types, Neon (Serverless PostgreSQL – planned), Prisma ORM (planned), sanitize-html, Docker, Caddy, GitHub Actions (CI/CD), GitHub Container Registry, Cron Jobs, TypeScript (strict mode), Vitest, Testing Library, Playwright (E2E), SQL Security Tests (RLS / Tenant Isolation), Biome, Zod
 
 ## title.de
 Mandantenfähige Plattform für Coaches
@@ -605,6 +605,8 @@ projectType: client-work
 status: dev
 mediaType: text
 caseStudy: website-und-unterrichtsportal-sopranistin
+stack: Next.js, SQL Database
+technologies: Next.js, SQL Database (self-hosted)
 
 ## title.de
 Website und Unterrichtsportal für eine Sopranistin
