@@ -5,7 +5,8 @@ Das Seed-Skript `scripts/seed-projects.mjs` liest diese Datei direkt ein.
 Aufbau:
 - `# Project N` beginnt ein Projekt. Darunter Metadaten als `schlüssel: wert`:
   - `id` (bestehende Sanity-ID oder neue), `slug`, `year`, `order`, `projectType`, `status`, `mediaType`
-  - `caseStudy` (Slug der passenden Case Study), `live`, `github`
+  - `caseStudy` (Slug der passenden Case Study), optional `live`, `github`, `demo` (z. B. Vercel-Vorschau);
+    Links erscheinen nur, wenn sie hier oder im Studio eingetragen sind
   - `stack` (max. 5, kommagetrennt), `technologies` (kommagetrennt)
   - `clear` (optional): Felder, die geleert werden, z. B. `problem, solution`
 - Felder je Sprache: `## title.de`, `## tagline.de` (max. 80 Zeichen), `## role.de`, `## teamSize.de`, `## description.de`,
@@ -35,11 +36,12 @@ Grundsatz: nur belegbare Angaben, keine Zahlen ohne Quelle. Ausführliches steht
 
 id: 014db91c-5c4b-404a-bf47-2771a10d9cb5
 slug: personal-trainer-management-platform
+logo: screenshots/coaching/logo-health-coach.png
 year: 2025
 order: 1
 projectType: client-work
 caseStudy: kundenportal-und-verwaltung-health-coach
-clear: problem, solution
+clear: problem, solution, images, coverImage
 stack: Next.js, React, Supabase, Resend
 technologies: Next.js, React, Supabase (PostgreSQL), Tailwind CSS, Headless UI, React Hook Form, Zod, Jose (JWT), Argon2, React PDF, html2pdf.js, Quill, Recharts, React Big Calendar, SWR, Resend
 
@@ -202,6 +204,7 @@ The application was fully implemented and handed over to the client.
 
 id: project-fachportal-kinderschutz
 slug: fachportal-kinderschutz-altenburger-land
+live: https://kinderschutz-fruehe-hilfen-abg.vercel.app/de
 year: 2026
 order: 0
 projectType: client-work
@@ -209,7 +212,7 @@ status: dev
 mediaType: text
 caseStudy: fachportal-netzwerk-kinderschutz-fruehe-hilfen
 stack: Next.js, TypeScript, Supabase, Playwright
-technologies: Next.js, TypeScript, Supabase (PostgreSQL), Row Level Security, Tailwind CSS, next-intl, Leaflet, Tiptap, React Hook Form, Zod, Playwright, axe-core
+technologies: Next.js, TypeScript, Tailwind CSS, next-intl, Leaflet, Tiptap, React Hook Form, Jose (JWT), bcrypt, Supabase (PostgreSQL), Row Level Security, Vercel, Zod, Playwright, axe-core
 
 ## title.de
 Fachportal Netzwerk Kinderschutz & Frühe Hilfen
@@ -281,12 +284,23 @@ One shared place instead of several portals. The editorial team maintains conten
 - Test accessibility automatically
 - Keep editorial workflows as simple as possible
 
+## gallery.de
+screenshots/kinderschutz/startseite-desktop.png :: Startseite des Netzwerks Kinderschutz und Frühe Hilfen Altenburger Land :: Die Startseite stellt das Netzwerk und seine Grundsätze vor
+screenshots/kinderschutz/familiennavi-desktop.png :: Familien-Navi mit Themenfiltern, Liste der Anlaufstellen und Karte des Landkreises :: Im Familien-Navi finden Eltern Anlaufstellen in ihrer Nähe, nach Themen gefiltert
+screenshots/kinderschutz/angebote-eltern-mobile.png :: Seite „Für Eltern & Familien“ in der Handy-Ansicht :: Alle Seiten sind fürs Handy ausgelegt, hier die Angebote für Eltern
+
+## gallery.en
+screenshots/kinderschutz/startseite-desktop.png :: Home page of the Child Protection & Early Support Network Altenburger Land :: The home page introduces the network and its principles
+screenshots/kinderschutz/familiennavi-desktop.png :: Family navigator with topic filters, list of contact points and a map of the district :: In the family navigator, parents find contact points near them, filtered by topic
+screenshots/kinderschutz/angebote-eltern-mobile.png :: Page “For parents & families” on a phone :: Every page is designed for phones, here the services for parents
+
 ---
 
 # Project 4
 
 id: project-webpraesenz-konzertpianist
 slug: webpraesenz-konzertpianist
+live: https://musician-web-app.vercel.app/de
 year: 2026
 order: 3
 projectType: client-work
@@ -372,12 +386,23 @@ The pianist maintains his entire website himself, in three languages and easy to
 - Build multilingual support into the data model
 - Write documentation for people without a technical background
 
+## gallery.de
+screenshots/pianist/startseite-desktop.png :: Startseite der Website von Konzertpianist Alexander Stepanov :: Die Startseite: zurückhaltend gestaltet, damit die Musik im Vordergrund steht
+screenshots/pianist/repertoire-desktop.png :: Repertoire mit Reitern für Soloklavier, Konzert und Kammermusik, geordnet nach Epochen und Komponisten :: Sein Repertoire pflegt der Pianist selbst, geordnet nach Epochen und Komponisten
+screenshots/pianist/konzerte-ru-mobile.png :: Konzerttermine auf Russisch in der Handy-Ansicht :: Jede Seite gibt es auf Deutsch, Englisch und Russisch, hier die Konzerttermine
+
+## gallery.en
+screenshots/pianist/startseite-desktop.png :: Home page of concert pianist Alexander Stepanov’s website :: The home page: restrained design that keeps the focus on the music
+screenshots/pianist/repertoire-desktop.png :: Repertoire with tabs for solo piano, concerto and chamber music, ordered by period and composer :: The pianist maintains his repertoire himself, ordered by period and composer
+screenshots/pianist/konzerte-ru-mobile.png :: Concert dates in Russian on a phone :: Every page exists in German, English and Russian, here the concert dates
+
 ---
 
 # Project 5
 
 id: project-plattform-fuer-coaches
 slug: plattform-fuer-coaches
+logo: screenshots/coaching/logo.png
 year: 2026
 order: 2
 projectType: web-app

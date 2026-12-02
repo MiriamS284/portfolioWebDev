@@ -191,7 +191,9 @@ function textFields({ meta, fields }) {
       ? { _type: "reference", _ref: meta.caseStudy, _weak: true, _strengthenOnPublish: { type: "blogPost" } }
       : undefined,
   };
-  if (meta.live || meta.github) out.links = { live: meta.live || undefined, github: meta.github || undefined };
+  if (meta.live || meta.github || meta.demo)
+    // nur gesetzte Links übernehmen, damit vorhandene Links aus dem Studio erhalten bleiben
+    out.links = Object.fromEntries(["live", "github", "demo"].filter((k) => meta[k]).map((k) => [k, meta[k]]));
   return Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined));
 }
 
