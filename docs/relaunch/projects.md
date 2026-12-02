@@ -36,12 +36,12 @@ Grundsatz: nur belegbare Angaben, keine Zahlen ohne Quelle. Ausführliches steht
 
 id: 014db91c-5c4b-404a-bf47-2771a10d9cb5
 slug: personal-trainer-management-platform
-logo: screenshots/coaching/logo.png
+logo: screenshots/coaching/logo-health-coach.png
 year: 2025
 order: 1
 projectType: client-work
 caseStudy: kundenportal-und-verwaltung-health-coach
-clear: problem, solution
+clear: problem, solution, images, coverImage
 stack: Next.js, React, Supabase, Resend
 technologies: Next.js, React, Supabase (PostgreSQL), Tailwind CSS, Headless UI, React Hook Form, Zod, Jose (JWT), Argon2, React PDF, html2pdf.js, Quill, Recharts, React Big Calendar, SWR, Resend
 
