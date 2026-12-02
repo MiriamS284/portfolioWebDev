@@ -9,7 +9,7 @@ Aufbau:
     Links erscheinen nur, wenn sie hier oder im Studio eingetragen sind
   - `stack` (max. 5, kommagetrennt), `technologies` (kommagetrennt)
   - `clear` (optional): Felder, die geleert werden, z. B. `problem, solution`
-- Felder je Sprache: `## title.de`, `## tagline.de` (max. 80 Zeichen), `## role.de`, `## teamSize.de`, `## description.de`,
+- Felder je Sprache: `## architecture.de` (eine Zeile, max. 160 Zeichen), `## highlights.de` (Punkte mit `- `, max. 6), `## title.de`, `## tagline.de` (max. 80 Zeichen), `## role.de`, `## teamSize.de`, `## description.de`,
   `## features.de`, `## challenges.de`, `## results.de`, `## learnings.de` (und jeweils `.en`).
 - `features`: eine Zeile je Funktion im Format `Titel :: Beschreibung`.
 - `learnings`: eine Zeile je Punkt, mit `- ` beginnend.
@@ -68,6 +68,24 @@ Einzelprojekt
 
 ## teamSize.en
 Solo project
+
+## architecture.de
+App Router, rollenbasierte Zugriffe für Admin und Kundenportal, geschützte Bereiche per Middleware
+
+## architecture.en
+App Router, role-based access for admin and client portal, protected areas via middleware
+
+## highlights.de
+- Anmeldung mit signierten Tokens, Passwörter mit Argon2 gehasht
+- Rechnungen und Pläne als PDF direkt aus der Anwendung
+- Eingaben werden geprüft, Inhalte vor der Anzeige bereinigt
+- Automatischer Deploy per GitHub Actions auf einen eigenen Linux-Server
+
+## highlights.en
+- Sign-in with signed tokens, passwords hashed with Argon2
+- Invoices and plans as PDF directly from the application
+- Input is validated, content is sanitised before display
+- Automatic deployment via GitHub Actions to a dedicated Linux server
 
 ## description.de
 Für Health Coach Karsten Gerth habe ich eine Anwendung mit zwei Bereichen entwickelt. Im Verwaltungsbereich laufen Kunden, Termine, Angebote, Rechnungen und Blogbeiträge zusammen. Seine Kunden haben einen eigenen, geschützten Zugang mit ihren Plänen, Zielen und ihrem Fortschritt und füllen dort auch den Anamnesebogen online aus.
@@ -154,6 +172,24 @@ Entwicklung von Frontend, Backend und KI-Anbindung
 ## role.en
 Development of frontend, backend and AI integration
 
+## architecture.de
+REST-API mit getrenntem Frontend und Backend
+
+## architecture.en
+REST API with separate frontend and backend
+
+## highlights.de
+- Beiträge entstehen über die OpenAI-API auf Grundlage eines Stil-Leitfadens
+- Anmeldung mit Tokens, Passwörter gehasht gespeichert
+- Sicherheits-Header und kontrollierter Zugriff auf die Schnittstelle
+- Datenhaltung in MongoDB
+
+## highlights.en
+- Posts are created via the OpenAI API based on a style guide
+- Sign-in with tokens, passwords stored hashed
+- Security headers and controlled access to the API
+- Data stored in MongoDB
+
 ## description.de
 Eines meiner ersten Kundenprojekte (2024), für einen Auftraggeber, den ich hier nicht nenne. Die Anwendung erarbeitet mit jeder Person einen Stil-Leitfaden und schreibt darauf abgestimmte LinkedIn-Beiträge, damit sie auch mit Unterstützung eines Sprachmodells nach ihren Verfassern klingen.
 
@@ -231,6 +267,26 @@ Konzept, Entwicklung, Wartung und Weiterentwicklung
 
 ## role.en
 Concept, development, maintenance and further development
+
+## architecture.de
+Server Components und Server Actions, rollenbasierte Zugriffe für die Redaktion, mehrsprachiges Routing
+
+## architecture.en
+Server Components and Server Actions, role-based access for the editorial team, multilingual routing
+
+## highlights.de
+- Zugriffsregeln direkt in der Datenbank (Row Level Security)
+- Datenbankänderungen als versionierte Migrationen
+- Barrierefreiheit wird automatisiert getestet
+- Interaktive Karte mit gebündelten Standorten
+- TypeScript im strikten Modus
+
+## highlights.en
+- Access rules enforced in the database (Row Level Security)
+- Database changes as versioned migrations
+- Accessibility is tested automatically
+- Interactive map with clustered locations
+- TypeScript in strict mode
 
 ## description.de
 Für das Netzwerk Kinderschutz & Frühe Hilfen des Landratsamts Altenburger Land habe ich ein Portal entwickelt, das bisher verstreute Informationen an einem Ort bündelt. Familien, Fachkräfte und Netzwerkpartner finden dort Angebote, Termine und Anlaufstellen. Die Verwaltung pflegt alle Inhalte selbst, auf Deutsch und Englisch.
@@ -335,6 +391,24 @@ Einzelprojekt
 ## teamSize.en
 Solo project
 
+## architecture.de
+Headless CMS mit eingebautem Studio, Routing auf Deutsch, Englisch und Russisch
+
+## architecture.en
+Headless CMS with an embedded studio, routing in German, English and Russian
+
+## highlights.de
+- Inhalte kommen aus Sanity und werden mit GROQ abgefragt
+- Das Repertoire-PDF entsteht auf dem Server, je Sprache
+- Kontaktformular mit geprüften Eingaben und Versand über Resend
+- Inhalte der alten Seite per Skript übernommen
+
+## highlights.en
+- Content comes from Sanity and is queried with GROQ
+- The repertoire PDF is generated on the server, per language
+- Contact form with validated input, sent via Resend
+- Content from the old site migrated by script
+
 ## description.de
 Die WordPress-Seite eines international auftretenden Konzertpianisten habe ich durch eine moderne, dreisprachige Website ersetzt, auf Deutsch, Englisch und Russisch. Die komplette Website pflegt er selbst: Konzerte, Repertoire, Aufnahmen, Pressestimmen und Empfehlungen, Biografie, Kontakt und Einstellungen, in einem Redaktionssystem, das auf seinen Alltag zugeschnitten ist.
 
@@ -436,6 +510,28 @@ Einzelprojekt
 
 ## teamSize.en
 Solo project
+
+## architecture.de
+Mandantenfähig, Monorepo mit gemeinsamen Paketen, Data Access Layer, Feature-Module, Server Actions
+
+## architecture.en
+Multi-tenant, monorepo with shared packages, data access layer, feature modules, Server Actions
+
+## highlights.de
+- Mandantentrennung in der Datenbank: jede Zeile trägt die Mandanten-ID, Zugriffe regelt Row Level Security
+- SQL-Tests prüfen Rollen und Mandantentrennung
+- Tests für Logik, Oberfläche und Abläufe mit Vitest und Playwright
+- CI mit GitHub Actions, Auslieferung als Container über eine eigene Registry
+- Betrieb mit Docker und Caddy auf eigenem Server
+- Geplant: Umstieg auf Neon und Prisma
+
+## highlights.en
+- Tenant isolation in the database: every row carries the tenant ID, access is governed by Row Level Security
+- SQL tests check roles and tenant isolation
+- Tests for logic, UI and flows with Vitest and Playwright
+- CI with GitHub Actions, delivered as containers via a private registry
+- Runs on Docker and Caddy on a dedicated server
+- Planned: move to Neon and Prisma
 
 ## description.de
 Aus der Anwendung, die ich für Health Coach Karsten Gerth entwickelt habe, entsteht eine Plattform, die mehrere Coaches unabhängig voneinander nutzen können. Jeder Coach bekommt einen eigenen Bereich mit eigenen Kunden, eigenen Daten und eigenem Erscheinungsbild. Seine Kunden verfolgen Pläne, Ziele und Fortschritt in einem eigenen Zugang.
@@ -541,6 +637,26 @@ Einzelprojekt
 ## teamSize.en
 Solo project
 
+## architecture.de
+Sanity Studio in der Website eingebunden, mit eigener Navigation und eigener Veröffentlichen-Aktion
+
+## architecture.en
+Sanity Studio embedded in the website, with custom navigation and a custom publish action
+
+## highlights.de
+- Studio-Navigation mit deutschen Bezeichnungen
+- Veröffentlichen-Aktion übernimmt die Werke eines Konzerts ins Repertoire
+- Felder auf Deutsch, Englisch und Russisch
+- Repertoire-PDF über eine eigene Schnittstelle
+- Handbuch für die Pflege ohne Vorkenntnisse
+
+## highlights.en
+- Studio navigation with German labels
+- Publish action adds the works of a concert to the repertoire
+- Fields in German, English and Russian
+- Repertoire PDF via a dedicated endpoint
+- Handbook for maintenance without prior knowledge
+
 ## description.de
 Hinter der Website des Pianisten steht ein Redaktionssystem, das ich mit Sanity gebaut und direkt in die Website eingebunden habe. Dort pflegt er Konzerte, Repertoire, Aufnahmen, Pressestimmen, Empfehlungen, Biografie, Kontakt und Einstellungen selbst. Die Navigation ist deutsch beschriftet und nach seinem Alltag geordnet, die Inhalte pflegt er auf Deutsch, Englisch und Russisch.
 
@@ -631,6 +747,12 @@ Einzelprojekt
 
 ## teamSize.en
 Solo project
+
+## architecture.de
+Next.js mit eigener SQL-Datenbank, Website und Unterrichtsportal in einer Anwendung (in Umsetzung)
+
+## architecture.en
+Next.js with its own SQL database, website and teaching portal in one application (in progress)
 
 ## description.de
 Eine Sopranistin steht auf der Bühne und unterrichtet Gesang. Für beides entsteht eine Anwendung: nach außen eine moderne Website, die sie selbst pflegt, nach innen ein Portal für ihren Unterricht, in dem Unterlagen, Terminbuchung und Abrechnung zusammenlaufen. Das Projekt ist in Umsetzung.

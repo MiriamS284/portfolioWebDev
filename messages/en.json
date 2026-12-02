@@ -6,7 +6,7 @@
   },
   "footer": {
     "role": "Software Developer",
-    "tagline": "Custom software, AI integration and operations. Based in Thuringia, working for companies and organisations.",
+    "tagline": "Custom software solutions, AI integration and operations. Based in Thuringia, working for companies and organisations.",
     "nav": "Navigation",
     "about": "Profile",
     "projects": "References",
@@ -160,7 +160,8 @@
     "quality": "Quality and testing",
     "liveWebsite": "Live website",
     "demo": "View demo",
-    "architecture": "Architecture"
+    "architecture": "Architecture",
+    "implementation": "Technical implementation"
   },
   "caseStudies": {
     "title": "Case Studies",
@@ -299,7 +300,7 @@
     "section7Text": "No automated profiling of your personal data takes place on this website. The collected data is used exclusively for the purposes stated in this privacy policy."
   },
   "metadata": {
-    "title": "Miriam Sparbrod – Custom Software & AI Integration",
+    "title": "Miriam Sparbrod – Custom Software Solutions & AI Integration",
     "description": "Web-based business applications, apps and AI integrations for SMEs and organisations. Designed, built and securely operated in Germany.",
     "ogTitle": "Understand the problem. Solve it in software."
   },

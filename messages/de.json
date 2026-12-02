@@ -6,7 +6,7 @@
   },
   "footer": {
     "role": "Softwareentwicklerin",
-    "tagline": "Individualsoftware, KI-Integration und Betrieb. Aus Thüringen, für Unternehmen und Organisationen.",
+    "tagline": "Individuelle Softwarelösungen, KI-Integration und Betrieb. Aus Thüringen, für Unternehmen und Organisationen.",
     "nav": "Navigation",
     "about": "Profil",
     "projects": "Referenzen",
@@ -160,7 +160,8 @@
     "quality": "Qualität und Tests",
     "liveWebsite": "Live-Website",
     "demo": "Demo ansehen",
-    "architecture": "Architektur"
+    "architecture": "Architektur",
+    "implementation": "Technische Umsetzung"
   },
   "caseStudies": {
     "title": "Case Studies",
@@ -299,7 +300,7 @@
     "section7Text": "Auf dieser Website findet kein automatisiertes Profiling Deiner personenbezogenen Daten statt. Die erhobenen Daten werden ausschließlich für die in dieser Datenschutzerklärung genannten Zwecke verwendet."
   },
   "metadata": {
-    "title": "Miriam Sparbrod – Individualsoftware & KI-Integration",
+    "title": "Miriam Sparbrod – Individuelle Softwarelösungen & KI-Integration",
     "description": "Webbasierte Fachanwendungen, Apps und KI-Integrationen für KMU und Organisationen. Konzipiert, entwickelt und sicher betrieben in Deutschland.",
     "ogTitle": "Probleme verstehen. In Software lösen."
   },

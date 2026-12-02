@@ -115,93 +115,52 @@ export default function ProjectHero({ project }) {
           </div>
         )}
 
-        {project.technologies && project.technologies.length > 0 && (
-          <TechArchitecture technologies={project.technologies} />
-        )}
+        <ArchitectureBlock project={project} locale={locale} />
       </div>
     </section>
   );
 }
 
-function TechArchitecture({ technologies }) {
+function ArchitectureBlock({ project, locale }) {
   const t = useTranslations("projectDetail");
-
-  // Einheitliche Gruppen für alle Referenzen; die erste passende Regel gewinnt
-  const RULES = [
-    ["architecture", ["architecture", "monorepo", "server components", "app router", "data access layer", "feature modules", "role-based", "middleware", "routing", "multi-tenant", "desk structure", "document actions", "singleton"]],
-    ["quality", ["playwright", "vitest", "jest", "axe", "zod", "biome", "eslint", "testing library", "prettier", "strict mode", "tests", "validation"]],
-    ["data", ["supabase", "postgres", "mongo", "sanity", "groq", "prisma", "row level security", "foreign key", "migration", "database", "dompurify", "sanitize", "security headers", "localized", "redis", "mysql", "sqlite"]],
-    ["devops", ["docker", "caddy", "nginx", "linux", "vercel", "kubernetes", "github actions", "container registry", "cron", "pm2", "ssh", "hetzner"]],
-    ["server", ["node", "express", "jwt", "jose", "openai", "claude", "anthropic", "stripe", "resend", "argon2", "bcrypt", "helmet", "cors", "api", "server actions", "route handlers", "server-side", "graphql"]],
-  ];
-  const categorize = (tech) => {
-    const lower = tech.toLowerCase();
-    for (const [cat, keys] of RULES) if (keys.some((k) => lower.includes(k))) return cat;
-    return "client";
-  };
-
-  const categories = {
-    architecture: { label: t("architecture"), items: [] },
-    client: { label: t("client"), items: [] },
-    server: { label: t("server"), items: [] },
-    data: { label: t("data"), items: [] },
-    devops: { label: t("devops"), items: [] },
-    quality: { label: t("quality"), items: [] },
-  };
-
-  technologies.forEach((tech) => {
-    const cat = categorize(tech);
-    categories[cat].items.push(tech);
-  });
-
-  const activeCategories = Object.entries(categories).filter(
-    ([_, cat]) => cat.items.length > 0,
-  );
+  const pick = (v) => v?.[locale] || v?.de;
+  const architecture = pick(project.architecture);
+  const highlights = pick(project.highlights) || [];
+  if (!architecture && highlights.length === 0) return null;
 
   return (
-    <div>
-      <h2
-        className="text-sm font-medium mb-6 pb-2 border-b"
-        style={{ color: "var(--muted)", borderColor: "var(--border)" }}
-      >
-        {t("stack")}
-      </h2>
-
-      <div className="space-y-0">
-        {activeCategories.map(([key, category], idx) => (
-          <div
-            key={key}
-            className="py-4 px-4 border-l-2 border-r-2 first:border-t-2 last:border-b-2 first:rounded-t-lg last:rounded-b-lg"
-            style={{ borderColor: "var(--border)" }}
+    <div className="space-y-6">
+      {architecture && (
+        <div>
+          <h2
+            className="text-sm font-medium mb-3 pb-2 border-b"
+            style={{ color: "var(--muted)", borderColor: "var(--border)" }}
           >
-            <div className="flex items-center gap-3 mb-2">
-              <span
-                className="text-xs font-mono uppercase tracking-wider"
-                style={{ color: "var(--muted)", opacity: 0.5 }}
-              >
-                {String(idx + 1).padStart(2, "0")}
-              </span>
-              <span
-                className="text-sm font-medium"
-                style={{ color: "var(--ink)" }}
-              >
-                {category.label}
-              </span>
-            </div>
-            <div className="flex flex-wrap gap-x-3 gap-y-1 pl-8">
-              {category.items.map((tech) => (
-                <span
-                  key={tech}
-                  className="text-sm"
-                  style={{ color: "var(--muted)" }}
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+            {t("architecture")}
+          </h2>
+          <p className="text-sm leading-relaxed" style={{ color: "var(--ink)" }}>
+            {architecture}
+          </p>
+        </div>
+      )}
+      {highlights.length > 0 && (
+        <div>
+          <h2
+            className="text-sm font-medium mb-3 pb-2 border-b"
+            style={{ color: "var(--muted)", borderColor: "var(--border)" }}
+          >
+            {t("implementation")}
+          </h2>
+          <ul className="space-y-2">
+            {highlights.map((item) => (
+              <li key={item} className="flex gap-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+                <span aria-hidden="true" style={{ color: "var(--accent)" }}>–</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }

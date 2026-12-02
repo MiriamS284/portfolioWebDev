@@ -32,7 +32,7 @@ Quelle für alle Texte der Neupositionierung. Platzhalter in [eckigen Klammern] 
 
 ### Startseite – Meta (✅ erledigt)
 
-- Title: Miriam Sparbrod – Individualsoftware & KI-Integration
+- Title: Miriam Sparbrod – Individuelle Softwarelösungen & KI-Integration
 - Description: Webbasierte Fachanwendungen, Apps und KI-Integrationen für KMU und Organisationen. Konzipiert, entwickelt und sicher betrieben in Deutschland.
 
 ### Startseite – Leistungsfelder (Kurzfassung für die Index-Spalte)

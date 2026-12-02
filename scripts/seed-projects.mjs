@@ -59,7 +59,7 @@ const client = createClient({
 });
 
 const LANGS = ["de", "en"];
-const TEXT_FIELDS = ["title", "tagline", "role", "teamSize", "description", "features", "challenges", "results", "learnings", "gallery"];
+const TEXT_FIELDS = ["title", "tagline", "role", "teamSize", "description", "features", "challenges", "results", "learnings", "gallery", "architecture", "highlights"];
 // Bildpfade (logo, cover, gallery) sind relativ zu docs/
 const DOCS = join(__dirname, "..", "docs");
 const MAX_GALLERY = 3;
@@ -177,6 +177,10 @@ function textFields({ meta, fields }) {
     challenges: perLang(fields, "challenges", markdownToPortableText),
     results: perLang(fields, "results"),
     learnings: perLang(fields, "learnings", (v) =>
+      v.split("\n").map((s) => s.replace(/^-\s*/, "").trim()).filter(Boolean)
+    ),
+    architecture: perLang(fields, "architecture"),
+    highlights: perLang(fields, "highlights", (v) =>
       v.split("\n").map((s) => s.replace(/^-\s*/, "").trim()).filter(Boolean)
     ),
     stack: list(meta.stack),
